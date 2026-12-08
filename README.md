@@ -8,7 +8,7 @@ publicado em **https://www.psicarolineguedes.com.br**. Feito em
 
 - **Hero** e **Curso** — vídeos com fala da Caroline (prévia sem som em
   loop + botão "ouvir" que recomeça com som; player nativo, sem logos)
-- **Sobre mim** — formação, especializações e vagas de valor social
+- **Sobre mim** — abordagem humanista, público (adolescentes, adultos e idosos), especializações e vagas de valor social
 - **Trajetória** — linha do tempo da história profissional
 - **Curso Mulher Livre** — apresentação com link para a página de venda
 - **Consultório** — endereço (Mundo Plaza, sala 906, às margens do Açude Velho), mapa,

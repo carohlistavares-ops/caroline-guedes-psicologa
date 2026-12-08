@@ -63,19 +63,21 @@ export const site = {
 export const seo = {
   titulo: "Psicóloga em Campina Grande - PB | Caroline Guedes",
   descricao:
-    "Psicóloga clínica em Campina Grande: presencial no Mundo Plaza (Açude Velho) e on-line para todo o Brasil, com algumas vagas de valor social. CRP 13/12977.",
+    "Psicóloga humanista em Campina Grande para adolescentes, adultos e idosos. Presencial no Mundo Plaza (Açude Velho) e on-line para todo o Brasil. CRP 13/12977.",
   // Imagem de compartilhamento (WhatsApp, Instagram etc.), 1200x630 e leve
   // (< 300 KB, senão o WhatsApp pode não exibir a prévia). Se mudar o título
   // ou a foto do hero, refaça esta arte também.
   imagem: "/midias/compartilhamento/caroline-guedes-psicologa.jpg",
   imagemAlt: "Caroline Guedes, psicóloga clínica em Campina Grande",
   servicos: [
+    "Psicoterapia humanista para adolescentes, adultos e idosos",
     "Psicoterapia presencial em Campina Grande",
     "Psicoterapia on-line",
     "Atendimento psicológico on-line com valor social",
     "Terapia para dependência emocional"
   ],
   temas: [
+    "Psicologia humanista",
     "Neuropsicologia",
     "Psicologia em Saúde",
     "Dependência emocional",
@@ -119,7 +121,7 @@ export const redesSociais = {
 export const hero = {
   titulo: "Um espaço ético e acolhedor para reconstruir a sua história",
   subtitulo:
-    "Atendimento clínico presencial em Campina Grande e on-line para todo o Brasil, fundamentado em evidências científicas, para cuidar da sua saúde mental com respeito ao seu tempo.",
+    "Psicoterapia com abordagem humanista para adolescentes, adultos e idosos, com atendimento presencial em Campina Grande e on-line para todo o Brasil.",
   cta: "Agendar consulta",
   // Vídeo de apresentação (vertical 9:16, com fala). Toca sem som em loop
   // como prévia; o botão "ouvir" recomeça do início com som.
@@ -138,10 +140,13 @@ export const sobreMim = {
   titulo: "Sobre mim",
   paragrafos: [
     "Sou psicóloga clínica, registrada no Conselho Regional de Psicologia da 13ª Região (CRP 13/12977), e atuo oferecendo um atendimento ético, acolhedor e fundamentado em evidências científicas, com foco na promoção da saúde mental e do bem-estar.",
+    "Atuo com base na abordagem humanista, que coloca a pessoa no centro do processo terapêutico: valorizo a sua história, o seu ritmo e a sua capacidade de crescer. Atendo adolescentes, adultos e idosos, num espaço de escuta que favorece o autoconhecimento, a autenticidade e o desenvolvimento pessoal.",
     "Minhas especializações em Neuropsicologia e Psicologia em Saúde ampliam minha compreensão do funcionamento cognitivo, emocional e comportamental, permitindo uma avaliação integral de cada pessoa. Essas especializações me proporcionaram habilidades para identificar fatores que influenciam a saúde mental, compreender diferentes transtornos psicológicos, realizar avaliações com embasamento científico e planejar intervenções individualizadas, sempre considerando a história, o contexto e as necessidades de cada paciente.",
     "Acredito que o cuidado com a saúde mental precisa ser acessível. Por isso, reservo algumas vagas para atendimento on-line com valor social, para quem não pode arcar com o valor integral da sessão. Também dedico parte importante da minha atuação à saúde emocional da mulher, acompanhando mulheres em situações de dependência emocional."
   ],
   destaques: [
+    { rotulo: "Abordagem", valor: "Humanista" },
+    { rotulo: "Público", valor: "Adolescentes, adultos e idosos" },
     { rotulo: "Especializações", valor: "Neuropsicologia · Psicologia em Saúde" },
     { rotulo: "Modalidades", valor: "Presencial em Campina Grande · On-line para todo o Brasil" }
   ]
