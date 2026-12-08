@@ -28,7 +28,7 @@ export default function MenuMobile() {
               <a
                 href={l.href}
                 onClick={() => ref.current?.removeAttribute("open")}
-                className="block py-3 hover:text-wine transition-colors"
+                className="block py-3 hover:text-brand transition-colors"
               >
                 {l.label}
               </a>

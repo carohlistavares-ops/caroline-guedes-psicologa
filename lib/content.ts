@@ -5,6 +5,8 @@
 // Atenção (Código de Ética do Psicólogo, art. 20): não usar o preço como
 // propaganda. Nada de valores em reais, "barato", "promoção" ou descontos.
 // "Valor social" é tratado como disponibilidade de vagas, sem números.
+// Ele existe só no atendimento on-line, com vagas limitadas (nunca no
+// presencial): sempre dizer que a pessoa precisa consultar a disponibilidade.
 
 export const site = {
   nome: "Caroline Guedes",
@@ -15,8 +17,35 @@ export const site = {
   url: "https://www.psicarolineguedes.com.br",
   whatsapp: "https://wa.me/5583991421977",
   telefone: "+55 83 99142-1977",
+  telefoneExibicao: "(83) 99142-1977",
   email: "psicarolguedes@gmail.com",
-  cidade: "Atendimento on-line para todo o Brasil",
+  cidade: "Presencial em Campina Grande · On-line para todo o Brasil",
+  // Consultório presencial. Exibido primeiro o local (prédio e sala), depois
+  // a rua. Mantenha idêntico ao Perfil da Empresa no Google (mesma grafia).
+  endereco: {
+    local: "Mundo Plaza Mall",
+    sala: "Sala 906",
+    rua: "R. Paulo de Frontin, 55",
+    bairro: "Estação Velha",
+    cidade: "Campina Grande",
+    uf: "PB",
+    cep: "58400-310",
+    // Ponto de referência conhecido na cidade.
+    referencia: "Às margens do Açude Velho",
+    // Busca usada no mapa e no botão "Como chegar".
+    buscaMapa: "Mundo Plaza, R. Paulo de Frontin, 55 - Estação Velha, Campina Grande - PB, 58400-310"
+  },
+  // O presencial é só com agendamento: por isso não há horário de
+  // funcionamento (openingHours) nos dados estruturados.
+  // Logotipo (pasta public/midias/marca). O original é dourado sobre preto;
+  // sobre o fundo claro do site usa-se a versão "ouro" (dourado antigo, em
+  // cor chapada), que continua legível em tamanho pequeno.
+  marca: {
+    emblema: "/midias/marca/emblema-ouro.png",
+    logo: "/midias/marca/logo-ouro.png",
+    logoDourado: "/midias/marca/logo-dourado.png",
+    alt: "Logotipo de Caroline Guedes, psicóloga"
+  },
   // Foto profissional: usada nos dados estruturados (Google).
   foto: "/midias/hero/photo_2026-07-30_21-51-12.jpg",
   // Data de publicação dos vídeos (dados estruturados VideoObject).
@@ -29,19 +58,21 @@ export const site = {
 };
 
 // Textos para buscadores e compartilhamento (WhatsApp, Instagram etc.).
+// Foco: pacientes de Campina Grande e região ("psicóloga em Campina Grande").
 // "Valor social" fica na descrição e no texto da página, não no título.
 export const seo = {
-  titulo: "Psicóloga Online | Caroline Guedes · CRP 13/12977",
+  titulo: "Psicóloga em Campina Grande - PB | Caroline Guedes",
   descricao:
-    "Atendimento psicológico on-line para todo o Brasil, com vagas de valor social. Caroline Guedes, psicóloga clínica, CRP 13/12977.",
+    "Psicóloga clínica em Campina Grande: presencial no Mundo Plaza (Açude Velho) e on-line para todo o Brasil, com algumas vagas de valor social. CRP 13/12977.",
   // Imagem de compartilhamento (WhatsApp, Instagram etc.), 1200x630 e leve
   // (< 300 KB, senão o WhatsApp pode não exibir a prévia). Se mudar o título
   // ou a foto do hero, refaça esta arte também.
   imagem: "/midias/compartilhamento/caroline-guedes-psicologa.jpg",
-  imagemAlt: "Caroline Guedes, psicóloga clínica com atendimento on-line",
+  imagemAlt: "Caroline Guedes, psicóloga clínica em Campina Grande",
   servicos: [
+    "Psicoterapia presencial em Campina Grande",
     "Psicoterapia on-line",
-    "Atendimento psicológico com valor social",
+    "Atendimento psicológico on-line com valor social",
     "Terapia para dependência emocional"
   ],
   temas: [
@@ -57,6 +88,7 @@ export const navegacao = {
     { href: "#sobre", label: "Sobre mim" },
     { href: "#trajetoria", label: "Trajetória" },
     { href: "#curso", label: "Curso" },
+    { href: "#consultorio", label: "Consultório" },
     { href: "#redes", label: "Redes sociais" }
   ],
   cta: "Agende sua consulta",
@@ -87,7 +119,7 @@ export const redesSociais = {
 export const hero = {
   titulo: "Um espaço ético e acolhedor para reconstruir a sua história",
   subtitulo:
-    "Atendimento clínico on-line para todo o Brasil, fundamentado em evidências científicas, para cuidar da sua saúde mental com respeito ao seu tempo.",
+    "Atendimento clínico presencial em Campina Grande e on-line para todo o Brasil, fundamentado em evidências científicas, para cuidar da sua saúde mental com respeito ao seu tempo.",
   cta: "Agendar consulta",
   // Vídeo de apresentação (vertical 9:16, com fala). Toca sem som em loop
   // como prévia; o botão "ouvir" recomeça do início com som.
@@ -107,11 +139,11 @@ export const sobreMim = {
   paragrafos: [
     "Sou psicóloga clínica, registrada no Conselho Regional de Psicologia da 13ª Região (CRP 13/12977), e atuo oferecendo um atendimento ético, acolhedor e fundamentado em evidências científicas, com foco na promoção da saúde mental e do bem-estar.",
     "Minhas especializações em Neuropsicologia e Psicologia em Saúde ampliam minha compreensão do funcionamento cognitivo, emocional e comportamental, permitindo uma avaliação integral de cada pessoa. Essas especializações me proporcionaram habilidades para identificar fatores que influenciam a saúde mental, compreender diferentes transtornos psicológicos, realizar avaliações com embasamento científico e planejar intervenções individualizadas, sempre considerando a história, o contexto e as necessidades de cada paciente.",
-    "Acredito que o cuidado com a saúde mental precisa ser acessível. Por isso, reservo vagas de atendimento psicológico com valor social para quem não pode arcar com o valor integral da sessão. Também dedico parte importante da minha atuação à saúde emocional da mulher, acompanhando mulheres em situações de dependência emocional."
+    "Acredito que o cuidado com a saúde mental precisa ser acessível. Por isso, reservo algumas vagas para atendimento on-line com valor social, para quem não pode arcar com o valor integral da sessão. Também dedico parte importante da minha atuação à saúde emocional da mulher, acompanhando mulheres em situações de dependência emocional."
   ],
   destaques: [
     { rotulo: "Especializações", valor: "Neuropsicologia · Psicologia em Saúde" },
-    { rotulo: "Modalidades", valor: "On-line · todo o Brasil" }
+    { rotulo: "Modalidades", valor: "Presencial em Campina Grande · On-line para todo o Brasil" }
   ]
 };
 
@@ -142,7 +174,7 @@ export const trajetoria = {
     }
   ],
   fechamento:
-    "Atualmente, atuo com atendimento clínico on-line para todo o Brasil, oferecendo um espaço ético, acolhedor e comprometido com o bem-estar e o desenvolvimento de cada paciente."
+    "Atualmente, atendo presencialmente em Campina Grande e on-line para todo o Brasil, oferecendo um espaço ético, acolhedor e comprometido com o bem-estar e o desenvolvimento de cada paciente."
 };
 
 export const curso = {
@@ -166,25 +198,42 @@ export const curso = {
 export const agendamento = {
   titulo: "Agende sua consulta",
   subtitulo:
-    "Fale diretamente comigo pelo WhatsApp. Há vagas com valor social: escolha a opção abaixo. Retorno em até 1 dia útil.",
+    "Fale diretamente comigo pelo WhatsApp e escolha a modalidade. O presencial é somente com agendamento. Retorno em até 1 dia útil.",
   // Botões de WhatsApp com mensagem pronta, para a Caroline saber de cara
   // qual é o interesse. Sem valores em reais (Código de Ética, art. 20).
   whatsapp: {
-    valorSocial: {
-      label: "Quero uma vaga de valor social",
+    presencial: {
+      label: "Agendar atendimento presencial",
       mensagem:
-        "Olá, Caroline! Vim pelo site e gostaria de saber sobre a disponibilidade de vagas de atendimento com valor social."
+        "Olá, Caroline! Vim pelo site e gostaria de agendar um atendimento presencial no consultório do Mundo Plaza."
     },
-    valorIntegral: {
-      label: "Agendar com valor integral",
-      mensagem: "Olá, Caroline! Vim pelo site e gostaria de agendar uma consulta com valor integral."
+    online: {
+      label: "Agendar atendimento on-line",
+      mensagem: "Olá, Caroline! Vim pelo site e gostaria de agendar um atendimento on-line."
+    },
+    // Só no on-line, com vagas limitadas: a pessoa consulta a disponibilidade.
+    valorSocial: {
+      label: "Consultar disponibilidade",
+      nota: "Reservo algumas vagas para atendimento on-line com valor social.",
+      mensagem:
+        "Olá, Caroline! Vim pelo site e gostaria de saber se ainda há vagas de atendimento on-line com valor social."
     }
   },
   // Banner da seção: imagem horizontal larga (ex: 1536x1024), JPG com até
   // ~400 KB. Ocupa a largura toda da tela, com o cartão de texto por cima,
   // do lado esquerdo. Sem o arquivo, o banner usa o tom brand-dark.
   banner: "/midias/agendamento/banner-agendamento.jpg",
-  bannerAlt: "Ambiente acolhedor para atendimento psicológico on-line com Caroline Guedes"
+  bannerAlt: "Ambiente acolhedor para atendimento psicológico com Caroline Guedes"
+};
+
+export const consultorio = {
+  titulo: "Consultório em Campina Grande",
+  texto:
+    "Atendo presencialmente em Campina Grande, no Mundo Plaza, às margens do Açude Velho, num espaço reservado e acolhedor. Também atendo on-line, para quem prefere ou mora em outra cidade.",
+  aviso: "Atendimento presencial somente com agendamento prévio.",
+  comoChegar: "Como chegar",
+  agendar: "Agendar atendimento presencial",
+  mapaTitulo: "Mapa do consultório de Caroline Guedes no Mundo Plaza, em Campina Grande"
 };
 
 // Textos do player de vídeo (hero e curso).

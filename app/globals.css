@@ -21,7 +21,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid theme("colors.wine.DEFAULT");
+    outline: 2px solid theme("colors.brand.DEFAULT");
     outline-offset: 3px;
   }
 }
@@ -34,11 +34,27 @@
 
 /* Rótulo pequeno em maiúsculas (hoje só na linha de contatos). Não usar
    acima de títulos: o título deve falar por si. Fica em "components" para
-   que classes como `text-ochre` possam trocar a cor. */
+   que classes como `text-ouro` possam trocar a cor. */
 @layer components {
   .eyebrow {
-    @apply font-body font-semibold text-xs tracking-[0.18em] uppercase text-wine;
+    @apply font-body font-semibold text-xs tracking-[0.18em] uppercase text-brand;
   }
+}
+
+/* Linha da Trajetória: cresce de cima para baixo conforme a seção passa
+   pela tela. Só onde o navegador suporta animação ligada à rolagem. */
+@supports (animation-timeline: view()) {
+  .linha-trajetoria {
+    transform-origin: top;
+    animation: desenhar-linha linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 60%;
+  }
+}
+
+@keyframes desenhar-linha {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {

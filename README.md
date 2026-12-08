@@ -11,6 +11,8 @@ publicado em **https://www.psicarolineguedes.com.br**. Feito em
 - **Sobre mim** — formação, especializações e vagas de valor social
 - **Trajetória** — linha do tempo da história profissional
 - **Curso Mulher Livre** — apresentação com link para a página de venda
+- **Consultório** — endereço (Mundo Plaza, sala 906, às margens do Açude Velho), mapa,
+  "Como chegar" e WhatsApp para agendar o presencial
 - **Agende sua consulta** — dois botões de WhatsApp com mensagem pronta
   (valor social / valor integral) + imagem da seção
 - **Redes sociais** — Instagram e WhatsApp

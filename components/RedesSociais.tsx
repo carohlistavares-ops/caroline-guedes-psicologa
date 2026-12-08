@@ -16,7 +16,7 @@ export default function RedesSociais() {
                   href={r.url}
                   {...(externo && { target: "_blank", rel: "noopener noreferrer" })}
                   aria-label={`${r.nome}: ${r.usuario}`}
-                  className="inline-flex items-center gap-2 text-ink/80 hover:text-wine transition-colors"
+                  className="inline-flex items-center gap-2 text-ink/80 hover:text-brand transition-colors"
                 >
                   {r.icone === "instagram" ? <IconeInstagram /> : <IconeEmail />}
                   <span>{r.usuario}</span>

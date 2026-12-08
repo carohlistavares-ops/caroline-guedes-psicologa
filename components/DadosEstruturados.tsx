@@ -1,4 +1,5 @@
 import { curso, hero, redesSociais, seo, site } from "@/lib/content";
+import { mapaComoChegar } from "@/lib/mapa";
 
 /**
  * Dados estruturados (JSON-LD, schema.org) para o Google entender quem é a
@@ -39,8 +40,21 @@ export default function DadosEstruturados() {
         image: `${site.url}${site.foto}`,
         email: site.email,
         telephone: site.telefone,
+        logo: `${site.url}${site.marca.logoDourado}`,
         founder: { "@id": pessoaId },
-        areaServed: { "@type": "Country", name: "Brasil" },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: `${site.endereco.rua}, ${site.endereco.local}, ${site.endereco.sala}`,
+          addressLocality: site.endereco.cidade,
+          addressRegion: site.endereco.uf,
+          postalCode: site.endereco.cep,
+          addressCountry: "BR"
+        },
+        hasMap: mapaComoChegar,
+        areaServed: [
+          { "@type": "City", name: `${site.endereco.cidade} - ${site.endereco.uf}` },
+          { "@type": "Country", name: "Brasil" }
+        ],
         availableLanguage: "pt-BR",
         serviceType: seo.servicos
       },

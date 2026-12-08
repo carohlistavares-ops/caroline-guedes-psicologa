@@ -44,19 +44,20 @@ JPG extraída do próprio vídeo.
 
 Imagens ficam em `public/midias/<secao>/`, nunca soltas na raiz de
 `public/`. Subpastas já existentes: `hero`, `sobre`, `trajetoria`,
-`curso`, `agendamento`, `compartilhamento`, `redes`, `geral`. Se uma nova seção do site precisar de imagem,
+`curso`, `agendamento`, `compartilhamento`, `marca` (logotipo), `redes`,
+`geral`. Se uma nova seção do site precisar de imagem,
 crie uma nova subpasta com o nome da seção em vez de reaproveitar
 `geral`. Sempre usar o componente `next/image` (`import Image from
 "next/image"`) para renderizar essas imagens, nunca `<img>` puro.
 
 ## Padrão 4 — Um componente por seção, montados em `app/page.tsx`
 
-Cada seção da home (`Hero`, `Sobre`, `Trajetoria`, `Curso`, `Agendamento`,
+Cada seção da home (`Hero`, `Sobre`, `Trajetoria`, `Curso`, `Consultorio`, `Agendamento`,
 `RedesSociais`, `Footer`) é um componente próprio dentro de `components/`,
 com o mesmo nome da seção. `app/page.tsx` apenas importa e lista esses
 componentes em ordem — não deve conter lógica ou texto próprio. Toda
 seção usa `id="..."` (kebab-case, em português: `#sobre`, `#trajetoria`,
-`#curso`, `#agendar`, `#redes`) para permitir navegação por âncora a
+`#curso`, `#consultorio`, `#agendar`, `#redes`) para permitir navegação por âncora a
 partir do `Header`.
 
 ## Padrão 5 — Identidade visual (tokens em `lib/cores.ts` + `tailwind.config.ts`)
@@ -64,8 +65,11 @@ partir do `Header`.
 Não usar cores ou fontes soltas (hex direto no JSX). Sempre usar as
 classes de tema já definidas:
 
-- Cores: `ink`, `paper`, `card`, `brand` (+ `brand-light`/`brand-dark`),
-  `wine` (+ `wine-light`/`wine-dark`), `ochre`.
+- Cores (paleta dourada, do logo e do Instagram dela): `ink` (café quase
+  preto), `paper`/`card` (creme champanhe), `brand` (dourado antigo, para
+  botões e texto) + `brand-light` (champanhe) / `brand-dark` (preto-café,
+  seções escuras) e `ouro` (dourado vivo do logo: só detalhes no claro,
+  texto apenas sobre fundo escuro).
 - Fontes: `font-display` (Cormorant Garamond, títulos, sempre em
   `font-semibold`) e `font-body` (Nunito Sans, texto corrido, rótulos e
   dados como o CRP). Não há fonte monoespaçada: rótulos usam a Nunito em
@@ -107,14 +111,20 @@ em português do Brasil. Manter esse padrão em qualquer texto novo.
 - Metadados (title, description, Open Graph) vêm do objeto `seo` em
   `lib/content.ts`; `app/layout.tsx` só os consome. O `metadataBase` usa
   `site.url` (domínio oficial) para gerar o canonical.
-- `app/robots.ts`, `app/sitemap.ts`, `app/icon.tsx` e `app/apple-icon.tsx`
-  são gerados pelo Next (ícones com `runtime = "edge"`: o runtime Node do
-  `@vercel/og` quebra no Windows com Next 14). A imagem de compartilhamento
+- `app/robots.ts` e `app/sitemap.ts` são gerados pelo Next. Os ícones
+  (`app/icon.png`, `app/apple-icon.png`) são o emblema dourado do logo
+  sobre preto. O logotipo fica em `public/midias/marca/` (`site.marca`):
+  o original é dourado sobre preto; sobre o fundo claro do site usar a
+  versão `-ouro`. Para gerar imagem com `next/og` no Windows, usar
+  `runtime = "edge"` (o runtime Node do `@vercel/og` quebra com Next 14). A imagem de compartilhamento
   é um JPG estático em `public/midias/compartilhamento/` (`seo.imagem`). Ao criar uma nova
   página, adicione-a ao `sitemap.ts`.
 - Dados estruturados (JSON-LD) ficam em `components/DadosEstruturados.tsx`.
-- Termo de busca principal: **"valor social"** (psicóloga on-line com valor
-  social). **Código de Ética do Psicólogo, art. 20:** nunca usar o
+- Foco de busca: **pacientes de Campina Grande** ("psicóloga em Campina
+  Grande"), com "valor social" como termo secundário (valor social existe só no
+  on-line, com vagas limitadas; nunca no presencial). Endereço único em
+  `site.endereco` (local e sala antes da rua): usado no site, no rodapé e
+  no JSON-LD, e deve ser idêntico ao Perfil da Empresa no Google. **Código de Ética do Psicólogo, art. 20:** nunca usar o
   preço como propaganda — nada de valores em reais, "barato", "promoção",
   descontos ou comparação de preço, nem no texto, nem nos metadados, nem
   no JSON-LD (sem `priceRange`).

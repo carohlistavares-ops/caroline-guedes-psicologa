@@ -18,11 +18,11 @@ export default function Trajetoria() {
                 className="relative md:grid md:grid-cols-2 md:gap-16"
               >
                 <span
-                  className="absolute -left-[34px] md:left-1/2 md:-translate-x-1/2 top-1 w-3 h-3 rounded-full bg-ochre"
+                  className="absolute -left-[34px] md:left-1/2 md:-translate-x-1/2 top-1 w-3 h-3 rounded-full bg-ouro"
                   aria-hidden="true"
                 />
                 <div className={i % 2 === 1 ? "md:col-start-2" : ""}>
-                  <span className="text-sm font-semibold tabular-nums text-ochre">
+                  <span className="text-sm font-semibold tabular-nums text-ouro">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-2xl mt-1 mb-2 text-paper">{item.titulo}</h3>
