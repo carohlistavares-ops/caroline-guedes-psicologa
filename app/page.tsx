@@ -16,9 +16,9 @@ export default function Home() {
         <Hero />
         <Sobre />
         <Trajetoria />
-        <Curso />
-        <Consultorio />
         <Agendamento />
+        <Consultorio />
+        <Curso />
         <RedesSociais />
       </main>
       <Footer />

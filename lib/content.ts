@@ -87,8 +87,8 @@ export const navegacao = {
   links: [
     { href: "#sobre", label: "Sobre mim" },
     { href: "#trajetoria", label: "Trajetória" },
-    { href: "#curso", label: "Curso" },
     { href: "#consultorio", label: "Consultório" },
+    { href: "#curso", label: "Curso" },
     { href: "#redes", label: "Redes sociais" }
   ],
   cta: "Agende sua consulta",

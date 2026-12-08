@@ -52,7 +52,7 @@ crie uma nova subpasta com o nome da seção em vez de reaproveitar
 
 ## Padrão 4 — Um componente por seção, montados em `app/page.tsx`
 
-Cada seção da home (`Hero`, `Sobre`, `Trajetoria`, `Curso`, `Consultorio`, `Agendamento`,
+Cada seção da home (`Hero`, `Sobre`, `Trajetoria`, `Agendamento`, `Consultorio`, `Curso`,
 `RedesSociais`, `Footer`) é um componente próprio dentro de `components/`,
 com o mesmo nome da seção. `app/page.tsx` apenas importa e lista esses
 componentes em ordem — não deve conter lógica ou texto próprio. Toda
