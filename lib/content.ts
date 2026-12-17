@@ -25,7 +25,7 @@ export const site = {
   endereco: {
     local: "Mundo Plaza Mall",
     sala: "Sala 906",
-    rua: "R. Paulo de Frontin, 55",
+    rua: "R. Paulo de Frontin, 170",
     bairro: "Estação Velha",
     cidade: "Campina Grande",
     uf: "PB",
@@ -33,7 +33,7 @@ export const site = {
     // Ponto de referência conhecido na cidade.
     referencia: "Às margens do Açude Velho",
     // Busca usada no mapa e no botão "Como chegar".
-    buscaMapa: "Mundo Plaza, R. Paulo de Frontin, 55 - Estação Velha, Campina Grande - PB, 58400-310"
+    buscaMapa: "Mundo Plaza, R. Paulo de Frontin, 170 - Estação Velha, Campina Grande - PB, 58400-310"
   },
   // O presencial é só com agendamento: por isso não há horário de
   // funcionamento (openingHours) nos dados estruturados.
