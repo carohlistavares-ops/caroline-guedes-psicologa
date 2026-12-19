@@ -1,4 +1,4 @@
-import { curso, hero, redesSociais, seo, site } from "@/lib/content";
+import { hero, redesSociais, seo, site } from "@/lib/content";
 import { mapaComoChegar } from "@/lib/mapa";
 
 /**
@@ -58,7 +58,8 @@ export default function DadosEstruturados() {
         availableLanguage: "pt-BR",
         serviceType: seo.servicos
       },
-      ...[hero.video, curso.video].map((v) => ({
+      // Só o vídeo que aparece na página (o do curso fica na página do curso).
+      ...[hero.video].map((v) => ({
         "@type": "VideoObject",
         name: v.titulo,
         description: v.descricao,

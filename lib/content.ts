@@ -49,7 +49,7 @@ export const site = {
   // Foto profissional: usada nos dados estruturados (Google).
   foto: "/midias/hero/photo_2026-07-30_21-51-12.jpg",
   // Data de publicação dos vídeos (dados estruturados VideoObject).
-  videosPublicadosEm: "2026-10-02",
+  videosPublicadosEm: "2026-12-19",
   desenvolvidoPor: {
     texto: "Desenvolvido por",
     autor: "Felluz",
@@ -90,7 +90,6 @@ export const navegacao = {
     { href: "#sobre", label: "Sobre mim" },
     { href: "#trajetoria", label: "Trajetória" },
     { href: "#consultorio", label: "Consultório" },
-    { href: "#curso", label: "Curso" },
     { href: "#redes", label: "Redes sociais" }
   ],
   cta: "Agende sua consulta",
@@ -132,7 +131,7 @@ export const hero = {
     ouvir: "Ouvir apresentação",
     titulo: "Apresentação de Caroline Guedes, psicóloga clínica",
     descricao: "Vídeo de apresentação de Caroline Guedes, psicóloga clínica (CRP 13/12977).",
-    duracao: "PT59S"
+    duracao: "PT21S"
   }
 };
 
@@ -163,6 +162,11 @@ export const trajetoria = {
         "Atendimentos em Unidades Básicas de Saúde e Centros de Apoio Psicossocial (CAPS), experiência que ampliou minha visão sobre o cuidado em saúde mental."
     },
     {
+      titulo: "Atendimento clínico em policlínica",
+      texto:
+        "Acompanhamento psicológico de pessoas de diferentes idades e histórias, com as mais diversas demandas emocionais, o que fortaleceu uma escuta atenta a cada singularidade."
+    },
+    {
       titulo: "Educação em saúde",
       texto:
         "Palestras em diversos municípios sobre saúde mental, autoestima, prevenção de doenças e promoção da qualidade de vida."
@@ -175,13 +179,19 @@ export const trajetoria = {
     {
       titulo: "Criação do curso Mulher Livre",
       texto:
-        "Desenvolvido para auxiliar mulheres, de forma prática, acolhedora e baseada em evidências, a enfrentarem o apego emocional e reconstruírem sua autonomia e identidade."
+        "Desenvolvido para auxiliar mulheres, de forma prática, acolhedora e baseada em evidências, a enfrentarem o apego emocional e reconstruírem sua autonomia e identidade.",
+      // Único ponto do site que leva ao curso: um botão discreto, sem seção própria.
+      link: { label: "Conhecer o curso", url: "https://mulher-livre.netlify.app/" }
     }
   ],
   fechamento:
     "Atualmente, atendo presencialmente em Campina Grande e on-line para todo o Brasil, oferecendo um espaço ético, acolhedor e comprometido com o bem-estar e o desenvolvimento de cada paciente."
 };
 
+// O curso não tem mais seção própria no site: o acesso é só pelo botão
+// "Conhecer o curso" na trajetória. Estes dados ficam guardados (o vídeo
+// em /midias/curso/ é usado pela página do curso, no Netlify) e o
+// componente Curso.tsx continua no projeto, fora da home, caso volte.
 export const curso = {
   titulo: "Curso Mulher Livre",
   subtitulo: "Do apego emocional à reconstrução da sua autonomia",
@@ -196,7 +206,7 @@ export const curso = {
     ouvir: "Ouvir sobre o curso",
     titulo: "Curso Mulher Livre, com Caroline Guedes",
     descricao: "Caroline Guedes fala sobre o curso Mulher Livre.",
-    duracao: "PT1M9S"
+    duracao: "PT17S"
   }
 };
 
@@ -224,11 +234,12 @@ export const agendamento = {
         "Olá, Caroline! Vim pelo site e gostaria de saber se ainda há vagas de atendimento on-line com valor social."
     }
   },
-  // Banner da seção: imagem horizontal larga (ex: 1536x1024), JPG com até
-  // ~400 KB. Ocupa a largura toda da tela, com o cartão de texto por cima,
-  // do lado esquerdo. Sem o arquivo, o banner usa o tom brand-dark.
-  banner: "/midias/agendamento/banner-agendamento.jpg",
-  bannerAlt: "Ambiente acolhedor para atendimento psicológico com Caroline Guedes"
+  // Banner da seção: foto real do consultório, horizontal larga (2000x833),
+  // JPG com até ~400 KB. Ocupa a largura toda da tela, com o cartão de texto
+  // por cima, do lado esquerdo (a parede livre da foto fica atrás dele).
+  // Sem o arquivo, o banner usa o tom brand-dark.
+  banner: "/midias/agendamento/consultorio-poltronas.jpg",
+  bannerAlt: "Consultório de Caroline Guedes no Mundo Plaza, em Campina Grande, com duas poltronas e um quadro em tons de rosa"
 };
 
 export const consultorio = {

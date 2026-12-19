@@ -27,6 +27,16 @@ export default function Trajetoria() {
                   </span>
                   <h3 className="text-2xl mt-1 mb-2 text-paper">{item.titulo}</h3>
                   <p className="text-paper/80 leading-relaxed">{item.texto}</p>
+                  {"link" in item && item.link && (
+                    <a
+                      href={item.link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-5 inline-flex items-center gap-2 rounded-sm border border-ouro/60 px-4 py-2 text-sm font-semibold text-ouro hover:bg-ouro hover:text-brand-dark transition-colors"
+                    >
+                      {item.link.label} ↗
+                    </a>
+                  )}
                 </div>
               </li>
             ))}

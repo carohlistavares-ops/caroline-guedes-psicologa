@@ -2,7 +2,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Sobre from "@/components/Sobre";
 import Trajetoria from "@/components/Trajetoria";
-import Curso from "@/components/Curso";
 import Consultorio from "@/components/Consultorio";
 import Agendamento from "@/components/Agendamento";
 import RedesSociais from "@/components/RedesSociais";
@@ -18,7 +17,6 @@ export default function Home() {
         <Trajetoria />
         <Agendamento />
         <Consultorio />
-        <Curso />
         <RedesSociais />
       </main>
       <Footer />

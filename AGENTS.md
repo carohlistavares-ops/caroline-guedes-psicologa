@@ -52,13 +52,18 @@ crie uma nova subpasta com o nome da seção em vez de reaproveitar
 
 ## Padrão 4 — Um componente por seção, montados em `app/page.tsx`
 
-Cada seção da home (`Hero`, `Sobre`, `Trajetoria`, `Agendamento`, `Consultorio`, `Curso`,
+Cada seção da home (`Hero`, `Sobre`, `Trajetoria`, `Agendamento`, `Consultorio`,
 `RedesSociais`, `Footer`) é um componente próprio dentro de `components/`,
 com o mesmo nome da seção. `app/page.tsx` apenas importa e lista esses
 componentes em ordem — não deve conter lógica ou texto próprio. Toda
 seção usa `id="..."` (kebab-case, em português: `#sobre`, `#trajetoria`,
-`#curso`, `#consultorio`, `#agendar`, `#redes`) para permitir navegação por âncora a
+`#consultorio`, `#agendar`, `#redes`) para permitir navegação por âncora a
 partir do `Header`.
+
+O curso Mulher Livre não tem seção própria (pedido da cliente: nada
+enfatizado): só um botão discreto "Conhecer o curso" no último item da
+trajetória (`trajetoria.linha[].link`). `components/Curso.tsx` segue no
+projeto, fora da home, caso a seção volte.
 
 ## Padrão 5 — Identidade visual (tokens em `lib/cores.ts` + `tailwind.config.ts`)
 
@@ -112,7 +117,7 @@ em português do Brasil. Manter esse padrão em qualquer texto novo.
   `lib/content.ts`; `app/layout.tsx` só os consome. O `metadataBase` usa
   `site.url` (domínio oficial) para gerar o canonical.
 - `app/robots.ts` e `app/sitemap.ts` são gerados pelo Next. Os ícones
-  (`app/icon.png`, `app/apple-icon.png`) são o emblema dourado do logo
+  (`app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`) são o emblema dourado do logo
   sobre preto. O logotipo fica em `public/midias/marca/` (`site.marca`):
   o original é dourado sobre preto; sobre o fundo claro do site usar a
   versão `-ouro`. Para gerar imagem com `next/og` no Windows, usar
