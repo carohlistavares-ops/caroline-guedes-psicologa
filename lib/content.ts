@@ -234,11 +234,11 @@ export const agendamento = {
         "Olá, Caroline! Vim pelo site e gostaria de saber se ainda há vagas de atendimento on-line com valor social."
     }
   },
-  // Banner da seção: foto real do consultório, horizontal larga (2000x833),
+  // Banner da seção: foto real do consultório, horizontal (1700x833, sem a parede vazia da direita),
   // JPG com até ~400 KB. Ocupa a largura toda da tela, com o cartão de texto
   // por cima, do lado esquerdo (a parede livre da foto fica atrás dele).
   // Sem o arquivo, o banner usa o tom brand-dark.
-  banner: "/midias/agendamento/consultorio-poltronas.jpg",
+  banner: "/midias/agendamento/consultorio-agendamento.jpg",
   bannerAlt: "Consultório de Caroline Guedes no Mundo Plaza, em Campina Grande, com duas poltronas e um quadro em tons de rosa"
 };
 

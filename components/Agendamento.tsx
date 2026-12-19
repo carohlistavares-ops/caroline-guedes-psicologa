@@ -5,9 +5,8 @@ import { agendamento } from "@/lib/content";
 import { linkWhatsapp } from "@/lib/whatsapp";
 
 // Banner de ponta a ponta com a foto real do consultório. O cartão fica
-// encostado à esquerda, sobre a parede livre. No desktop a foto é
-// aproximada a partir da direita (origin-right), para as poltronas
-// crescerem sem passar por baixo do cartão. Se a imagem ainda não existir
+// encostado à esquerda, sobre a parede livre; a foto foi cortada sem a
+// parede vazia da direita, para as poltronas ficarem à direita e maiores. Se a imagem ainda não existir
 // em /public, o banner usa só o tom escuro da marca (verificado no build,
 // já que este é um componente de servidor).
 const temImagem = existsSync(join(process.cwd(), "public", agendamento.banner));
@@ -21,11 +20,11 @@ export default function Agendamento() {
           alt={agendamento.bannerAlt}
           fill
           sizes="100vw"
-          className="object-cover object-[62%_60%] lg:object-[15%_60%] xl:object-[62%_60%] xl:origin-[100%_75%] xl:scale-[1.06] 2xl:scale-[1.14]"
+          className="object-cover object-[66%_60%] lg:object-[50%_60%] 2xl:object-[50%_70%]"
         />
       )}
 
-      <div className="relative flex min-h-[560px] items-center px-6 py-16 md:px-12 md:py-12 xl:px-16">
+      <div className="relative flex min-h-[560px] 2xl:min-h-[800px] items-center px-6 py-16 md:px-12 md:py-12 xl:px-16">
         <div className="w-full max-w-md lg:max-w-sm 2xl:max-w-md rounded-lg bg-paper/95 p-8 shadow-sm backdrop-blur-sm md:p-10">
           <h2 className="text-4xl md:text-5xl mb-4">{agendamento.titulo}</h2>
           <p className="text-ink/75 mb-8">{agendamento.subtitulo}</p>
