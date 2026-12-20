@@ -16,7 +16,7 @@ export default function Consultorio() {
           <address className="not-italic mb-8 flex items-start gap-3">
             <IconeLocal />
             <span>
-              <span className="block font-display font-semibold text-2xl text-ink leading-tight">
+              <span className="block font-display font-medium text-2xl text-ink leading-tight">
                 {e.local} · {e.sala}
               </span>
               <span className="block mt-1 text-ink/75">{enderecoLinha}</span>

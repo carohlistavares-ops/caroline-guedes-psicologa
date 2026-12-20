@@ -13,7 +13,7 @@ const config: Config = {
     extend: {
       colors: cores,
       fontFamily: {
-        display: ["var(--font-cormorant)", "Georgia", "serif"],
+        display: ["var(--font-eb-garamond)", "Georgia", "serif"],
         body: ["var(--font-nunito-sans)", "system-ui", "sans-serif"]
       },
       maxWidth: {

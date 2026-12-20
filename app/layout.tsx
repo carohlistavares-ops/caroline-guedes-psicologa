@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Nunito_Sans } from "next/font/google";
+import { EB_Garamond, Nunito_Sans } from "next/font/google";
 import DadosEstruturados from "@/components/DadosEstruturados";
 import { seo, site } from "@/lib/content";
 import "./globals.css";
 
-// Títulos: serifada clássica e elegante. Texto: sans humanista e arredondada.
-const cormorant = Cormorant_Garamond({
+// Títulos: serifada clássica (EB Garamond, com acentos de altura normal;
+// a Cormorant tinha o circunflexo e o agudo altos demais). Texto: sans
+// humanista e arredondada.
+const ebGaramond = EB_Garamond({
   subsets: ["latin"],
   weight: ["500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-eb-garamond",
   display: "swap"
 });
 
@@ -50,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={`${cormorant.variable} ${nunitoSans.variable}`}>
+    <html lang="pt-BR" className={`${ebGaramond.variable} ${nunitoSans.variable}`}>
       <body>
         <DadosEstruturados />
         {children}

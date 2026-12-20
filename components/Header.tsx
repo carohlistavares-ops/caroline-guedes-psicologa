@@ -6,7 +6,7 @@ export default function Header() {
   return (
     <header className="relative border-b border-ink/10 bg-paper">
       <div className="container-content flex items-center justify-between gap-3 py-4">
-        <a href="#top" className="flex items-center gap-3 font-display font-semibold text-xl text-ink">
+        <a href="#top" className="flex items-center gap-3 font-display font-medium text-xl text-ink">
           <Image src={site.marca.emblema} alt="" width={44} height={44} priority className="h-11 w-11" />
           <span>
             {site.nome}

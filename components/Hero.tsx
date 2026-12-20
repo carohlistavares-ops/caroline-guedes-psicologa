@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <section id="top" className="container-content pt-14 md:pt-20 pb-20 grid md:grid-cols-[1.25fr_1fr] gap-12 lg:gap-16 items-center">
       <div>
-        <h1 className="text-[2.6rem] md:text-[3.6rem] leading-[1.04] mb-6">
+        <h1 className="text-[2.4rem] md:text-[3.3rem] leading-[1.08] mb-6">
           {hero.titulo}
         </h1>
         <p className="text-lg text-ink/75 max-w-lg mb-8">{hero.subtitulo}</p>

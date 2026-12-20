@@ -75,8 +75,8 @@ classes de tema já definidas:
   botões e texto) + `brand-light` (champanhe) / `brand-dark` (preto-café,
   seções escuras) e `ouro` (dourado vivo do logo: só detalhes no claro,
   texto apenas sobre fundo escuro).
-- Fontes: `font-display` (Cormorant Garamond, títulos, sempre em
-  `font-semibold`) e `font-body` (Nunito Sans, texto corrido, rótulos e
+- Fontes: `font-display` (EB Garamond, títulos, sempre em `font-medium`;
+  a Cormorant foi trocada porque os acentos dela eram altos demais) e `font-body` (Nunito Sans, texto corrido, rótulos e
   dados como o CRP). Não há fonte monoespaçada: rótulos usam a Nunito em
   maiúsculas com `tracking`, e números usam `tabular-nums`.
 - Utilitário `.container-content` para o max-width padrão das seções, e
