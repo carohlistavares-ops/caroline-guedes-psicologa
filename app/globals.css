@@ -3,8 +3,18 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Chegada longa e macia, como uma expiração: usada em todo o movimento. */
+    --suave: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
   html {
     scroll-behavior: smooth;
+    /* O topo é fixo: as âncoras param abaixo dele. */
+    scroll-padding-top: 5rem;
+    /* Barra de rolagem na paleta (em vez do cinza do navegador). */
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, theme("colors.brand.DEFAULT") 55%, theme("colors.paper")) theme("colors.paper");
   }
 
   body {
@@ -39,17 +49,224 @@
   .eyebrow {
     @apply font-body font-semibold text-xs tracking-[0.18em] uppercase text-brand;
   }
+
+  /* Botões: sobem um fio ao passar o mouse e "afundam" ao serem apertados.
+     O hover só vale em aparelhos com mouse (no toque ele ficaria preso). */
+  .toque {
+    transition:
+      transform 0.25s var(--suave),
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.3s var(--suave);
+  }
+  .toque:active {
+    transform: translateY(0) scale(0.985);
+    box-shadow: none;
+    transition-duration: 0.08s;
+  }
+  .toque .seta {
+    display: inline-block;
+    transition: transform 0.3s var(--suave);
+  }
+  .toque .icone-zap {
+    transition: transform 0.3s var(--suave);
+  }
+  @media (hover: hover) {
+    .toque:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px -10px color-mix(in srgb, theme("colors.brand.dark") 65%, transparent);
+    }
+    .toque:hover .seta {
+      transform: translate(2px, -2px);
+    }
+    .toque:hover .icone-zap {
+      transform: scale(1.12) rotate(-6deg);
+    }
+  }
+
+  /* Links: um fio dourado que se desenha da esquerda para a direita. */
+  .fio {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.4s var(--suave), color 0.2s;
+  }
+  .fio:hover,
+  .fio:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Questões do "Como posso te ajudar": o fio de cima ganha o dourado cheio. */
+  .tema {
+    position: relative;
+    padding-top: 1rem;
+  }
+  .tema::before,
+  .tema::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+  }
+  .tema::before {
+    background: color-mix(in srgb, theme("colors.brand.DEFAULT") 30%, transparent);
+  }
+  .tema::after {
+    background: theme("colors.brand.DEFAULT");
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--suave);
+  }
+  .tema h3 {
+    transition: color 0.3s;
+  }
+  @media (hover: hover) {
+    .tema:hover::after {
+      transform: scaleX(1);
+    }
+    .tema:hover h3 {
+      color: theme("colors.brand.DEFAULT");
+    }
+  }
+
+  /* Dúvidas: a resposta abre deslizando, em vez de aparecer de uma vez. */
+  .duvida summary {
+    transition: color 0.2s;
+  }
+  .duvida summary:hover {
+    color: theme("colors.brand.DEFAULT");
+  }
 }
 
-/* Linha da Trajetória: cresce de cima para baixo conforme a seção passa
-   pela tela. Só onde o navegador suporta animação ligada à rolagem. */
+/* Navegador sem ::details-content ignora estas regras e abre sem animar. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  .duvida::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 0.4s var(--suave),
+      opacity 0.3s ease-out,
+      content-visibility 0.4s allow-discrete;
+  }
+  .duvida[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+/* Abertura da página: o texto do topo chega em sequência curta (só uma vez). */
+.entra {
+  animation: entrar 0.8s var(--suave) both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Ao clicar em "Agendar consulta", o cartão ganha um halo dourado, uma vez,
+   para a pessoa saber onde chegou. */
+#agendar:target .cartao-agendar {
+  animation: realce 1.8s var(--suave) 0.5s backwards;
+}
+
+@keyframes realce {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, theme("colors.ouro") 0%, transparent); }
+  35% { box-shadow: 0 0 0 7px color-mix(in srgb, theme("colors.ouro") 45%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, theme("colors.ouro") 0%, transparent); }
+}
+
+/* Fio dourado do topo: mostra quanto da página já foi percorrido. */
+.topo-fio {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Movimento ligado à rolagem, só onde o navegador suporta. Sem suporte, tudo
+   aparece parado e completo (o estado normal é o final, nunca escondido). */
 @supports (animation-timeline: view()) {
+  /* Linha da Trajetória: cresce de cima para baixo conforme a seção passa. */
   .linha-trajetoria {
     transform-origin: top;
     animation: desenhar-linha linear both;
     animation-timeline: view();
     animation-range: entry 0% cover 60%;
   }
+
+  /* Questões: sobem de leve ao entrar; a coluna da direita chega um instante depois. */
+  .revela {
+    animation: revelar ease-out both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 55%;
+  }
+  .revela:nth-child(even) {
+    animation-range: entry 15% entry 65%;
+  }
+
+  /* Trajetória: cada marco entra pelo lado da linha, e o ponto "acende". */
+  .revela-lado {
+    animation: revelar-lado ease-out both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 50%;
+  }
+  .ponto {
+    animation: acender ease-out both;
+    animation-timeline: view();
+    animation-range: entry 15% entry 70%;
+  }
+
+  /* Foto do consultório: assenta devagar, de um leve zoom para o tamanho final. */
+  .assenta {
+    animation: assentar ease-out both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+
+  /* Topo: ganha uma sombra suave depois de rolar, e o fio dourado avança. */
+  .topo {
+    animation: sombra-topo linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 140px;
+  }
+  .topo-fio {
+    animation: avancar-fio linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes revelar {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes revelar-lado {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes acender {
+  from { opacity: 0.25; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes assentar {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+@keyframes sombra-topo {
+  from { box-shadow: 0 8px 24px -16px transparent; }
+  to { box-shadow: 0 8px 24px -16px color-mix(in srgb, theme("colors.brand.dark") 45%, transparent); }
+}
+
+@keyframes avancar-fio {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 @keyframes desenhar-linha {
@@ -58,6 +275,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Movimento ligado à rolagem e de entrada: tudo já aparece no estado final. */
+  .entra, .revela, .revela-lado, .ponto, .assenta, .topo, .topo-fio, .linha-trajetoria,
+  #agendar:target .cartao-agendar {
+    animation: none !important;
+  }
+  .toque:hover, .toque:active {
+    transform: none !important;
+  }
+
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

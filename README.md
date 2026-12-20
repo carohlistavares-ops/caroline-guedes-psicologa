@@ -6,15 +6,17 @@ publicado em **https://www.psicarolineguedes.com.br**. Feito em
 
 ## O que tem aqui
 
-- **Hero** e **Curso** — vídeos com fala da Caroline (prévia sem som em
+- **Hero** — vídeo com fala da Caroline (prévia sem som em
   loop + botão "ouvir" que recomeça com som; player nativo, sem logos)
-- **Sobre mim** — abordagem humanista, público (adolescentes, adultos e idosos), especializações e vagas de valor social
-- **Trajetória** — linha do tempo da história profissional
-- **Curso Mulher Livre** — apresentação com link para a página de venda
+- **Sobre mim** — abordagem humanista, público (adolescentes, adultos e idosos), especializações e saúde emocional da mulher
+- **Como posso te ajudar** — questões que ela acompanha, em linguagem simples
+- **Trajetória** — linha do tempo da história profissional, com botão discreto
+  para o curso Mulher Livre
 - **Consultório** — endereço (Mundo Plaza, sala 906, às margens do Açude Velho), mapa,
   "Como chegar" e WhatsApp para agendar o presencial
 - **Agende sua consulta** — dois botões de WhatsApp com mensagem pronta
-  (valor social / valor integral) + imagem da seção
+  (presencial / on-line) + foto do consultório
+- **Dúvidas frequentes** — primeira sessão, sigilo, on-line, adolescentes
 - **Redes sociais** — Instagram e WhatsApp
 - **SEO** — metadados, canonical, `robots.txt`, `sitemap.xml`, Open Graph,
   dados estruturados (JSON-LD), favicon e ícone para iPhone

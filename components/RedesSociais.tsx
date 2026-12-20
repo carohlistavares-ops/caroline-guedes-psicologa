@@ -19,7 +19,7 @@ export default function RedesSociais() {
                   className="inline-flex items-center gap-2 text-ink/80 hover:text-brand transition-colors"
                 >
                   {r.icone === "instagram" ? <IconeInstagram /> : <IconeEmail />}
-                  <span>{r.usuario}</span>
+                  <span className="fio">{r.usuario}</span>
                 </a>
               </li>
             );

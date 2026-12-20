@@ -13,7 +13,7 @@ export default function MenuMobile() {
   return (
     <details ref={ref} className="group md:hidden">
       <summary
-        className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-sm border border-ink/20 text-ink [&::-webkit-details-marker]:hidden"
+        className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-sm border border-ink/20 text-ink [&::-webkit-details-marker]:hidden"
         aria-label={navegacao.abrirMenu}
       >
         <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">

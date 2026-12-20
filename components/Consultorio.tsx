@@ -1,6 +1,7 @@
 import { agendamento, consultorio, site } from "@/lib/content";
 import { enderecoLinha, mapaComoChegar, mapaEmbed } from "@/lib/mapa";
 import { linkWhatsapp } from "@/lib/whatsapp";
+import BotaoWhatsapp from "./BotaoWhatsapp";
 
 export default function Consultorio() {
   const e = site.endereco;
@@ -23,7 +24,7 @@ export default function Consultorio() {
               <span className="block mt-1 text-sm text-ink/70">{e.referencia}</span>
               <a
                 href={`tel:${site.telefone.replace(/[^+\d]/g, "")}`}
-                className="mt-3 inline-block font-semibold text-ink/85 hover:text-brand transition-colors tabular-nums"
+                className="fio mt-3 inline-block font-semibold text-ink/85 hover:text-brand tabular-nums"
               >
                 {site.telefoneExibicao}
               </a>
@@ -36,26 +37,32 @@ export default function Consultorio() {
           </p>
 
           <div className="flex flex-wrap gap-3">
-            <a
+            <BotaoWhatsapp
               href={linkWhatsapp(agendamento.whatsapp.presencial.mensagem)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-sm border border-brand bg-brand text-card px-5 py-3 text-sm font-medium hover:bg-brand-dark hover:border-brand-dark transition-colors"
-            >
-              {consultorio.agendar} ↗
-            </a>
+              rotulo={consultorio.agendar}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-sm border border-brand bg-brand text-card px-5 py-3 text-sm font-medium hover:bg-brand-dark hover:border-brand-dark"
+            />
             <a
               href={mapaComoChegar}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-sm border border-brand text-brand px-5 py-3 text-sm font-medium hover:bg-brand hover:text-card transition-colors"
+              className="toque inline-flex min-h-[48px] items-center gap-2 rounded-sm border border-brand text-brand px-5 py-3 text-sm font-medium hover:bg-brand hover:text-card"
             >
-              {consultorio.comoChegar} ↗
+              {consultorio.comoChegar} <span className="seta">↗</span>
             </a>
           </div>
         </div>
 
         <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-ink/10 bg-card">
+          {/* Aparece só se o mapa não carregar (bloqueador, sem internet). */}
+          <a
+            href={mapaComoChegar}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-ink/70 underline underline-offset-4"
+          >
+            {consultorio.mapaIndisponivel}
+          </a>
           <iframe
             src={mapaEmbed}
             title={consultorio.mapaTitulo}

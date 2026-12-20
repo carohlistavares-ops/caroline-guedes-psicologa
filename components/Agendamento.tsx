@@ -3,63 +3,64 @@ import { join } from "node:path";
 import Image from "next/image";
 import { agendamento } from "@/lib/content";
 import { linkWhatsapp } from "@/lib/whatsapp";
+import BotaoWhatsapp from "./BotaoWhatsapp";
 
-// Banner de ponta a ponta com a foto real do consultório. O cartão fica
-// encostado à esquerda, sobre a parede livre; a foto foi cortada sem a
-// parede vazia da direita, para as poltronas ficarem à direita e maiores. Se a imagem ainda não existir
-// em /public, o banner usa só o tom escuro da marca (verificado no build,
-// já que este é um componente de servidor).
+// Foto real do consultório. No desktop é um banner de ponta a ponta com o
+// cartão encostado à esquerda, sobre a parede livre (a foto foi cortada sem a
+// parede vazia da direita, para as poltronas ficarem à direita). No celular a
+// foto vem acima do cartão, para não sumir atrás dele. Se a imagem não existir
+// em /public, a seção usa só o tom escuro da marca (verificado no build).
 const temImagem = existsSync(join(process.cwd(), "public", agendamento.banner));
+const temImagemCelular = existsSync(join(process.cwd(), "public", agendamento.bannerCelular));
 
 export default function Agendamento() {
   return (
-    <section id="agendar" className="relative overflow-hidden bg-brand-dark">
-      {temImagem && (
-        <Image
-          src={agendamento.banner}
-          alt={agendamento.bannerAlt}
-          fill
-          sizes="100vw"
-          className="object-cover object-[66%_60%] lg:object-[50%_60%] 2xl:object-[50%_70%]"
-        />
+    <section id="agendar" className="relative overflow-hidden bg-paper md:bg-brand-dark">
+      {/* No celular, foto vertical própria (se existir), inteira, com o cartão
+          sobreposto à parte de baixo (o piso), sem cobrir as poltronas. */}
+      {temImagemCelular && (
+        <div className="assenta relative aspect-[18/25] md:hidden">
+          <Image
+            src={agendamento.bannerCelular}
+            alt={agendamento.bannerAlt}
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
       )}
 
-      <div className="relative flex min-h-[560px] 2xl:min-h-[800px] items-center px-6 py-16 md:px-12 md:py-12 xl:px-16">
-        <div className="w-full max-w-md lg:max-w-sm 2xl:max-w-md rounded-lg bg-paper/95 p-8 shadow-sm backdrop-blur-sm md:p-10">
+      {temImagem && (
+        <div className={`assenta relative h-64 sm:h-80 md:absolute md:inset-0 md:block md:h-auto ${temImagemCelular ? "hidden" : ""}`}>
+          <Image
+            src={agendamento.banner}
+            alt={agendamento.bannerAlt}
+            fill
+            sizes="100vw"
+            className="object-cover object-[60%_70%] lg:object-[50%_60%] 2xl:object-[50%_70%]"
+          />
+        </div>
+      )}
+
+      <div className={`relative flex items-center px-5 pb-12 md:min-h-[560px] md:px-12 md:py-12 xl:px-16 2xl:min-h-[800px] ${temImagemCelular ? "-mt-20 md:mt-0" : "pt-10"}`}>
+        <div className={`cartao-agendar w-full max-w-md lg:max-w-sm 2xl:max-w-md md:rounded-lg md:bg-paper/95 md:p-10 md:shadow-sm md:backdrop-blur-sm ${temImagemCelular ? "rounded-lg bg-paper/95 p-6 shadow-md backdrop-blur-sm" : ""}`}>
           <h2 className="text-4xl md:text-5xl mb-4">{agendamento.titulo}</h2>
           <p className="text-ink/75 mb-8">{agendamento.subtitulo}</p>
 
-          <div className="flex flex-col items-start gap-3">
-            <a
+          <div className="flex flex-col items-stretch gap-3 sm:items-start">
+            <BotaoWhatsapp
               href={linkWhatsapp(agendamento.whatsapp.presencial.mensagem)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-sm border border-brand bg-brand text-card px-5 py-3 text-sm font-medium hover:bg-brand-dark hover:border-brand-dark transition-colors"
-            >
-              {agendamento.whatsapp.presencial.label} ↗
-            </a>
-            <a
+              rotulo={agendamento.whatsapp.presencial.label}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-brand bg-brand text-card px-5 py-3 text-sm font-medium hover:bg-brand-dark hover:border-brand-dark"
+            />
+            <BotaoWhatsapp
               href={linkWhatsapp(agendamento.whatsapp.online.mensagem)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-sm border border-brand text-brand px-5 py-3 text-sm font-medium hover:bg-brand hover:text-card transition-colors"
-            >
-              {agendamento.whatsapp.online.label} ↗
-            </a>
+              rotulo={agendamento.whatsapp.online.label}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-brand text-brand px-5 py-3 text-sm font-medium hover:bg-brand hover:text-card"
+            />
           </div>
 
-          {/* Valor social: só on-line e com vagas limitadas — discreto. */}
-          <p className="mt-6 border-t border-ink/10 pt-5 text-sm text-ink/70">
-            {agendamento.whatsapp.valorSocial.nota}{" "}
-            <a
-              href={linkWhatsapp(agendamento.whatsapp.valorSocial.mensagem)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-brand underline underline-offset-4 decoration-brand/40 hover:decoration-brand transition-colors"
-            >
-              <span className="whitespace-nowrap">{agendamento.whatsapp.valorSocial.label} ↗</span>
-            </a>
-          </p>
+          <p className="mt-6 border-t border-ink/10 pt-5 text-sm text-ink/70">{agendamento.reforco}</p>
         </div>
       </div>
     </section>

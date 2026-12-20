@@ -2,11 +2,17 @@
 // Para editar qualquer parágrafo do site, basta mexer neste arquivo —
 // não é necessário tocar nos componentes.
 //
-// Atenção (Código de Ética do Psicólogo, art. 20): não usar o preço como
-// propaganda. Nada de valores em reais, "barato", "promoção" ou descontos.
-// "Valor social" é tratado como disponibilidade de vagas, sem números.
-// Ele existe só no atendimento on-line, com vagas limitadas (nunca no
-// presencial): sempre dizer que a pessoa precisa consultar a disponibilidade.
+// Regras do CFP para divulgação (Código de Ética, art. 20; Resolução CFP
+// 3/2007, arts. 53-58; Nota Técnica CFP 1/2022):
+// - sempre nome completo, a palavra "psicóloga" e o CRP com número;
+// - só títulos e qualificações que ela possui, e só práticas reconhecidas;
+// - preço nunca como propaganda: nada de valores, "valor social",
+//   "atendimento social", "preço social", "valor acessível", gratuidade,
+//   desconto, pacote ou promoção (a Nota Técnica cita esses termos). O valor
+//   é combinado em particular, pelo WhatsApp;
+// - sem previsão de resultados ("você vai superar…", "cura"), sem
+//   sensacionalismo e sem autopromoção em detrimento de colegas;
+// - sem depoimentos de pacientes nem casos, mesmo anônimos.
 
 export const site = {
   nome: "Caroline Guedes",
@@ -59,7 +65,7 @@ export const site = {
 
 // Textos para buscadores e compartilhamento (WhatsApp, Instagram etc.).
 // Foco: pacientes de Campina Grande e região ("psicóloga em Campina Grande").
-// "Valor social" fica na descrição e no texto da página, não no título.
+// Sem termos de preço (Nota Técnica CFP 1/2022).
 export const seo = {
   titulo: "Psicóloga em Campina Grande - PB | Caroline Guedes",
   descricao:
@@ -73,7 +79,6 @@ export const seo = {
     "Psicoterapia humanista para adolescentes, adultos e idosos",
     "Psicoterapia presencial em Campina Grande",
     "Psicoterapia on-line",
-    "Atendimento psicológico on-line com valor social",
     "Terapia para dependência emocional"
   ],
   temas: [
@@ -90,7 +95,7 @@ export const navegacao = {
     { href: "#sobre", label: "Sobre mim" },
     { href: "#trajetoria", label: "Trajetória" },
     { href: "#consultorio", label: "Consultório" },
-    { href: "#redes", label: "Redes sociais" }
+    { href: "#duvidas", label: "Dúvidas" }
   ],
   cta: "Agende sua consulta",
   ctaCurto: "Agendar",
@@ -137,11 +142,10 @@ export const hero = {
 
 export const sobreMim = {
   titulo: "Sobre mim",
+  // Versão enxuta (2 parágrafos), voltada a quem procura atendimento.
   paragrafos: [
-    "Sou psicóloga clínica, registrada no Conselho Regional de Psicologia da 13ª Região (CRP 13/12977), e atuo oferecendo um atendimento ético, acolhedor e fundamentado em evidências científicas, com foco na promoção da saúde mental e do bem-estar.",
-    "Atuo com base na abordagem humanista, que coloca a pessoa no centro do processo terapêutico: valorizo a sua história, o seu ritmo e a sua capacidade de crescer. Atendo adolescentes, adultos e idosos, num espaço de escuta que favorece o autoconhecimento, a autenticidade e o desenvolvimento pessoal.",
-    "Minhas especializações em Neuropsicologia e Psicologia em Saúde ampliam minha compreensão do funcionamento cognitivo, emocional e comportamental, permitindo uma avaliação integral de cada pessoa. Essas especializações me proporcionaram habilidades para identificar fatores que influenciam a saúde mental, compreender diferentes transtornos psicológicos, realizar avaliações com embasamento científico e planejar intervenções individualizadas, sempre considerando a história, o contexto e as necessidades de cada paciente.",
-    "Acredito que o cuidado com a saúde mental precisa ser acessível. Por isso, reservo algumas vagas para atendimento on-line com valor social, para quem não pode arcar com o valor integral da sessão. Também dedico parte importante da minha atuação à saúde emocional da mulher, acompanhando mulheres em situações de dependência emocional."
+    "Sou psicóloga clínica (CRP 13/12977) e trabalho com a abordagem humanista, que coloca você no centro do processo: a sua história, o seu ritmo e a sua capacidade de crescer são o ponto de partida. Atendo adolescentes, adultos e idosos, num espaço de escuta ética e acolhedora, fundamentado na ciência psicológica.",
+    "Minhas especializações em Neuropsicologia e Psicologia em Saúde me ajudam a compreender como pensamentos, emoções e comportamentos se relacionam, sempre olhando para o contexto de cada pessoa. Dedico parte importante da minha atuação à saúde emocional da mulher, acompanhando mulheres em situações de dependência emocional."
   ],
   destaques: [
     { rotulo: "Abordagem", valor: "Humanista" },
@@ -149,6 +153,38 @@ export const sobreMim = {
     { rotulo: "Especializações", valor: "Neuropsicologia · Psicologia em Saúde" },
     { rotulo: "Modalidades", valor: "Presencial em Campina Grande · On-line para todo o Brasil" }
   ]
+};
+
+// Questões que ela acompanha, em linguagem simples. Listar público e
+// demandas é permitido; prometer resultado não ("você vai superar…").
+// TODO: confirmar a lista com a Caroline antes de ampliar.
+export const comoAjudar = {
+  titulo: "Como posso te ajudar",
+  intro:
+    "Cada pessoa chega com a sua história e no seu tempo. Algumas das questões que acompanho no consultório e on-line:",
+  temas: [
+    {
+      titulo: "Dependência emocional",
+      texto: "Relações em que você se anula, tem medo de ficar só ou volta sempre ao mesmo padrão."
+    },
+    {
+      titulo: "Autoestima e limites",
+      texto: "Dificuldade de se valorizar, de dizer não e de colocar as próprias necessidades em pauta."
+    },
+    {
+      titulo: "Saúde emocional da mulher",
+      texto: "Sobrecarga, relacionamentos que machucam e a reconstrução da própria identidade."
+    },
+    {
+      titulo: "Momentos de mudança",
+      texto: "Fases de transição, perdas e decisões difíceis, em qualquer etapa da vida."
+    },
+    {
+      titulo: "Autoconhecimento",
+      texto: "Um espaço para entender o que você sente e o que deseja para si."
+    }
+  ],
+  cta: "Conversar sobre o meu caso"
 };
 
 export const trajetoria = {
@@ -159,7 +195,7 @@ export const trajetoria = {
     {
       titulo: "Atenção básica e saúde mental",
       texto:
-        "Atendimentos em Unidades Básicas de Saúde e Centros de Apoio Psicossocial (CAPS), experiência que ampliou minha visão sobre o cuidado em saúde mental."
+        "Atendimentos em Unidades Básicas de Saúde e Centros de Apoio Psicossocial, experiência que ampliou minha visão sobre o cuidado em saúde mental."
     },
     {
       titulo: "Atendimento clínico em policlínica",
@@ -183,9 +219,7 @@ export const trajetoria = {
       // Único ponto do site que leva ao curso: um botão discreto, sem seção própria.
       link: { label: "Conhecer o curso", url: "https://mulher-livre.netlify.app/" }
     }
-  ],
-  fechamento:
-    "Atualmente, atendo presencialmente em Campina Grande e on-line para todo o Brasil, oferecendo um espaço ético, acolhedor e comprometido com o bem-estar e o desenvolvimento de cada paciente."
+  ]
 };
 
 // O curso não tem mais seção própria no site: o acesso é só pelo botão
@@ -211,6 +245,8 @@ export const curso = {
 };
 
 export const agendamento = {
+  // Texto que aparece no botão logo depois do clique (o WhatsApp está abrindo).
+  abrindo: "Abrindo o WhatsApp…",
   titulo: "Agende sua consulta",
   subtitulo:
     "Fale diretamente comigo pelo WhatsApp e escolha a modalidade. O presencial é somente com agendamento. Retorno em até 1 dia útil.",
@@ -225,29 +261,62 @@ export const agendamento = {
     online: {
       label: "Agendar atendimento on-line",
       mensagem: "Olá, Caroline! Vim pelo site e gostaria de agendar um atendimento on-line."
-    },
-    // Só no on-line, com vagas limitadas: a pessoa consulta a disponibilidade.
-    valorSocial: {
-      label: "Consultar disponibilidade",
-      nota: "Reservo algumas vagas para atendimento on-line com valor social.",
-      mensagem:
-        "Olá, Caroline! Vim pelo site e gostaria de saber se ainda há vagas de atendimento on-line com valor social."
     }
   },
+  // Valores e condições são combinados em particular, pelo WhatsApp
+  // (nada de preço ou "valor social" no site: Nota Técnica CFP 1/2022).
+  reforco: "Valores e horários são combinados diretamente comigo.",
   // Banner da seção: foto real do consultório, horizontal (1700x833, sem a parede vazia da direita),
   // JPG com até ~400 KB. Ocupa a largura toda da tela, com o cartão de texto
   // por cima, do lado esquerdo (a parede livre da foto fica atrás dele).
   // Sem o arquivo, o banner usa o tom brand-dark.
   banner: "/midias/agendamento/consultorio-agendamento.jpg",
+  // Versão vertical, só no celular (a mesma sala, poltronas e quadro inteiros).
+  bannerCelular: "/midias/agendamento/consultorio-agendamento-celular.jpg",
   bannerAlt: "Consultório de Caroline Guedes no Mundo Plaza, em Campina Grande, com duas poltronas e um quadro em tons de rosa"
+};
+
+// Dúvidas de quem nunca fez terapia. Texto informativo, sem promessa de
+// resultado e sem preço. TODO: a Caroline confirmar duração e plataforma
+// antes de acrescentar esses detalhes.
+export const duvidas = {
+  titulo: "Dúvidas frequentes",
+  perguntas: [
+    {
+      pergunta: "Como é a primeira sessão?",
+      resposta:
+        "É um primeiro encontro para nos conhecermos. Você conta o que te trouxe, no seu tempo, e eu explico como funciona o acompanhamento. Não é preciso chegar com tudo organizado."
+    },
+    {
+      pergunta: "O que eu falo na terapia fica em sigilo?",
+      resposta:
+        "Sim. O sigilo é um dever da psicóloga, previsto no Código de Ética Profissional do Psicólogo (art. 9º), e só pode ser quebrado nas situações excepcionais que o próprio Código prevê."
+    },
+    {
+      pergunta: "Como funciona o atendimento on-line?",
+      resposta:
+        "A sessão acontece por videochamada, no horário combinado, com os mesmos cuidados éticos e o mesmo sigilo do presencial. Você só precisa de um lugar reservado e de uma conexão estável."
+    },
+    {
+      pergunta: "Adolescentes podem fazer terapia?",
+      resposta:
+        "Sim. No atendimento de adolescentes, os responsáveis autorizam o acompanhamento e participam do início do processo, e o espaço de escuta do adolescente é respeitado."
+    },
+    {
+      pergunta: "Como agendar?",
+      resposta:
+        "Pelo WhatsApp, escolhendo presencial ou on-line. O presencial, no Mundo Plaza, é somente com agendamento prévio."
+    }
+  ]
 };
 
 export const consultorio = {
   titulo: "Consultório em Campina Grande",
   texto:
-    "Atendo presencialmente em Campina Grande, no Mundo Plaza, às margens do Açude Velho, num espaço reservado e acolhedor. Também atendo on-line, para quem prefere ou mora em outra cidade.",
+    "Atendo presencialmente em Campina Grande, no Mundo Plaza, às margens do Açude Velho, num espaço reservado e acolhedor.",
   aviso: "Atendimento presencial somente com agendamento prévio.",
   comoChegar: "Como chegar",
+  mapaIndisponivel: "Ver o endereço no Google Maps",
   agendar: "Agendar atendimento presencial",
   mapaTitulo: "Mapa do consultório de Caroline Guedes no Mundo Plaza, em Campina Grande"
 };

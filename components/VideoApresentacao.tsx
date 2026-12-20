@@ -146,7 +146,7 @@ export default function VideoApresentacao({ id, src, capa, alt, rotuloOuvir, siz
           <button
             type="button"
             onClick={ouvir}
-            className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-paper/90 px-4 py-2.5 text-sm font-semibold text-ink shadow-[0_4px_16px_-4px_rgba(43,33,36,0.35)] backdrop-blur-sm transition-colors hover:bg-card"
+            className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-paper/90 px-4 py-2.5 text-sm font-semibold text-ink shadow-[0_4px_16px_-4px_rgba(43,33,36,0.35)] backdrop-blur-sm transition-[background-color,transform] duration-200 hover:bg-card active:scale-[0.96]"
           >
             <IconeSom />
             {rotuloOuvir}
@@ -157,7 +157,7 @@ export default function VideoApresentacao({ id, src, capa, alt, rotuloOuvir, siz
               type="button"
               onClick={alternarPrevia}
               aria-label={previaPausada ? videoPlayer.reproduzir : videoPlayer.pausar}
-              className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-ink/55 text-card backdrop-blur-sm transition-colors hover:bg-ink/75"
+              className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-ink/55 text-card backdrop-blur-sm transition-[background-color,transform] duration-200 hover:bg-ink/75 active:scale-90"
             >
               {previaPausada ? <IconePlay /> : <IconePausa />}
             </button>

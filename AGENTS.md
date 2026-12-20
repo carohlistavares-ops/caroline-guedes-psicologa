@@ -52,13 +52,14 @@ crie uma nova subpasta com o nome da seção em vez de reaproveitar
 
 ## Padrão 4 — Um componente por seção, montados em `app/page.tsx`
 
-Cada seção da home (`Hero`, `Sobre`, `Trajetoria`, `Agendamento`, `Consultorio`,
-`RedesSociais`, `Footer`) é um componente próprio dentro de `components/`,
+Cada seção da home (`Hero`, `ComoAjudar`, `Sobre`, `Trajetoria`, `Agendamento`,
+`Duvidas`, `Consultorio`, `RedesSociais`, `Footer`) é um componente próprio dentro de `components/`,
 com o mesmo nome da seção. `app/page.tsx` apenas importa e lista esses
 componentes em ordem — não deve conter lógica ou texto próprio. Toda
-seção usa `id="..."` (kebab-case, em português: `#sobre`, `#trajetoria`,
-`#consultorio`, `#agendar`, `#redes`) para permitir navegação por âncora a
-partir do `Header`.
+seção usa `id="..."` (kebab-case, em português: `#como-ajudar`, `#sobre`,
+`#trajetoria`, `#agendar`, `#duvidas`, `#consultorio`, `#redes`) para permitir
+navegação por âncora a partir do `Header`, que é fixo no topo (as âncoras
+param abaixo dele por `scroll-padding-top` em `globals.css`).
 
 O curso Mulher Livre não tem seção própria (pedido da cliente: nada
 enfatizado): só um botão discreto "Conhecer o curso" no último item da
@@ -126,13 +127,19 @@ em português do Brasil. Manter esse padrão em qualquer texto novo.
   página, adicione-a ao `sitemap.ts`.
 - Dados estruturados (JSON-LD) ficam em `components/DadosEstruturados.tsx`.
 - Foco de busca: **pacientes de Campina Grande** ("psicóloga em Campina
-  Grande"), com "valor social" como termo secundário (valor social existe só no
-  on-line, com vagas limitadas; nunca no presencial). Endereço único em
+  Grande"). Endereço único em
   `site.endereco` (local e sala antes da rua): usado no site, no rodapé e
   no JSON-LD, e deve ser idêntico ao Perfil da Empresa no Google. **Código de Ética do Psicólogo, art. 20:** nunca usar o
   preço como propaganda — nada de valores em reais, "barato", "promoção",
   descontos ou comparação de preço, nem no texto, nem nos metadados, nem
-  no JSON-LD (sem `priceRange`).
+  no JSON-LD (sem `priceRange`). A Nota Técnica CFP 1/2022 também veta
+  "valor social", "atendimento social", "preço social", "valor acessível",
+  gratuidade, pacotes, cupons e sorteios: as vagas com valor reduzido são
+  combinadas só em particular, pelo WhatsApp. Também vale: sem depoimentos
+  de pacientes (nem anônimos), sem previsão de resultados ("cura",
+  "você vai superar"), sem sensacionalismo, só títulos que ela possui e
+  sempre nome completo + "psicóloga" + CRP 13/12977. Resumo das regras no
+  topo de `lib/content.ts`.
 
 ## O que evitar
 

@@ -8,20 +8,17 @@ export default function Trajetoria() {
         <h2 className="text-4xl md:text-5xl mb-4 text-paper">{trajetoria.titulo}</h2>
         <p className="text-paper/80 max-w-2xl mb-14">{trajetoria.intro}</p>
 
-        <div className="relative pl-12 md:pl-0">
+        <div className="relative max-w-2xl pl-12">
           <ThreadLine />
 
-          <ol className="space-y-14">
-            {trajetoria.linha.map((item, i) => (
-              <li
-                key={item.titulo}
-                className="relative md:grid md:grid-cols-2 md:gap-16"
-              >
+          <ol className="space-y-10">
+            {trajetoria.linha.map((item) => (
+              <li key={item.titulo} className="revela-lado relative">
                 <span
-                  className="absolute -left-[34px] md:left-1/2 md:-translate-x-1/2 top-3 w-3 h-3 rounded-full bg-ouro"
+                  className="ponto absolute -left-[35px] top-3 w-3 h-3 rounded-full bg-ouro"
                   aria-hidden="true"
                 />
-                <div className={i % 2 === 1 ? "md:col-start-2" : ""}>
+                <div>
                   <h3 className="text-2xl mb-2 text-paper">{item.titulo}</h3>
                   <p className="text-paper/80 leading-relaxed">{item.texto}</p>
                   {"link" in item && item.link && (
@@ -29,9 +26,9 @@ export default function Trajetoria() {
                       href={item.link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-5 inline-flex items-center gap-2 rounded-sm border border-ouro/60 px-4 py-2 text-sm font-semibold text-ouro hover:bg-ouro hover:text-brand-dark transition-colors"
+                      className="toque mt-5 inline-flex items-center gap-2 rounded-sm border border-ouro/60 px-4 py-2 text-sm font-semibold text-ouro hover:bg-ouro hover:text-brand-dark"
                     >
-                      {item.link.label} ↗
+                      {item.link.label} <span className="seta">↗</span>
                     </a>
                   )}
                 </div>
@@ -40,9 +37,6 @@ export default function Trajetoria() {
           </ol>
         </div>
 
-        <p className="mt-16 max-w-2xl text-paper/85 border-t border-paper/15 pt-8">
-          {trajetoria.fechamento}
-        </p>
       </div>
     </section>
   );
