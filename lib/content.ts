@@ -164,8 +164,20 @@ export const comoAjudar = {
     "Cada pessoa chega com a sua história e no seu tempo. Algumas das questões que acompanho no consultório e on-line:",
   temas: [
     {
-      titulo: "Dependência emocional",
-      texto: "Relações em que você se anula, tem medo de ficar só ou volta sempre ao mesmo padrão."
+      titulo: "Adolescência",
+      texto: "Mudanças da fase, pressão da escola e dos amigos, dúvidas sobre quem se é e a relação com a família."
+    },
+    {
+      titulo: "Vida adulta",
+      texto: "Cobrança no trabalho, cansaço, decisões difíceis e a sensação de viver no automático."
+    },
+    {
+      titulo: "Terceira idade",
+      texto: "Aposentadoria, perdas, solidão e a busca de sentido em uma nova etapa da vida."
+    },
+    {
+      titulo: "Relacionamentos e dependência emocional",
+      texto: "Quando você se anula, tem medo de ficar só ou volta sempre ao mesmo padrão."
     },
     {
       titulo: "Autoestima e limites",
@@ -173,15 +185,7 @@ export const comoAjudar = {
     },
     {
       titulo: "Saúde emocional da mulher",
-      texto: "Sobrecarga, relacionamentos que machucam e a reconstrução da própria identidade."
-    },
-    {
-      titulo: "Momentos de mudança",
-      texto: "Fases de transição, perdas e decisões difíceis, em qualquer etapa da vida."
-    },
-    {
-      titulo: "Autoconhecimento",
-      texto: "Um espaço para entender o que você sente e o que deseja para si."
+      texto: "Sobrecarga, relações que machucam e questões ligadas à própria identidade."
     }
   ],
   cta: "Conversar sobre o meu caso"
