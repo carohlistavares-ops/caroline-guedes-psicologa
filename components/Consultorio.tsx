@@ -11,10 +11,10 @@ export default function Consultorio() {
       <div className="grid md:grid-cols-[1fr_1.2fr] gap-10 md:gap-14 items-center">
         <div>
           <h2 className="text-4xl md:text-5xl mb-4">{consultorio.titulo}</h2>
-          <p className="text-ink/75 leading-relaxed mb-8 max-w-md">{consultorio.texto}</p>
+          <p className="revela text-ink/75 leading-relaxed mb-8 max-w-md">{consultorio.texto}</p>
 
           {/* Primeiro o local (prédio e sala), depois a rua. */}
-          <address className="not-italic mb-8 flex items-start gap-3">
+          <address className="revela not-italic mb-8 flex items-start gap-3">
             <IconeLocal />
             <span>
               <span className="block font-display font-medium text-2xl text-ink leading-tight">
@@ -31,12 +31,12 @@ export default function Consultorio() {
             </span>
           </address>
 
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-card border border-ink/10 px-4 py-2 text-sm font-semibold text-ink/80">
+          <p className="revela mb-6 inline-flex items-center gap-2 rounded-full bg-card border border-ink/10 px-4 py-2 text-sm font-semibold text-ink/80">
             <IconeCalendario />
             {consultorio.aviso}
           </p>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="revela flex flex-wrap gap-3">
             <BotaoWhatsapp
               href={linkWhatsapp(agendamento.whatsapp.presencial.mensagem)}
               rotulo={consultorio.agendar}
@@ -53,7 +53,7 @@ export default function Consultorio() {
           </div>
         </div>
 
-        <div className="relative aspect-[4/3] rounded-lg overflow-hidden border border-ink/10 bg-card">
+        <div className="revela-mapa relative aspect-[4/3] rounded-lg overflow-hidden border border-ink/10 bg-card">
           {/* Aparece só se o mapa não carregar (bloqueador, sem internet). */}
           <a
             href={mapaComoChegar}

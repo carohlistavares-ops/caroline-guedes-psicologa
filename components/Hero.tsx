@@ -23,7 +23,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative">
+      <div className="flutua relative">
         <div className="relative aspect-[4/5] rounded-lg bg-card border border-ink/10 overflow-hidden">
           <VideoApresentacao
             id="hero"

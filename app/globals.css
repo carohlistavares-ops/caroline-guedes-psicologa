@@ -220,11 +220,33 @@
     animation-range: entry 15% entry 70%;
   }
 
-  /* Foto do consultório: assenta devagar, de um leve zoom para o tamanho final. */
-  .assenta {
-    animation: assentar ease-out both;
+  /* Títulos de seção: sobem de leve ao entrar na tela. */
+  section h2 {
+    animation: revelar ease-out both;
     animation-timeline: view();
-    animation-range: entry 0% cover 45%;
+    animation-range: entry 0% entry 60%;
+  }
+
+  /* Mapa: aparece "abrindo" de baixo para cima, como uma cortina. */
+  .revela-mapa {
+    animation: abrir-mapa ease-out both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 70%;
+  }
+
+  /* Foto do consultório: desliza devagar dentro da moldura enquanto se rola
+     (paralaxe curto), sem nunca mostrar a borda da imagem. */
+  .deriva {
+    animation: derivar linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+
+  /* Vídeo do topo: desce um pouco mais devagar que o texto ao rolar. */
+  .flutua {
+    animation: flutuar linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 700px;
   }
 
   /* Topo: ganha uma sombra suave depois de rolar, e o fio dourado avança. */
@@ -254,9 +276,19 @@
   to { opacity: 1; transform: scale(1); }
 }
 
-@keyframes assentar {
-  from { transform: scale(1.06); }
-  to { transform: scale(1); }
+@keyframes derivar {
+  from { transform: translateY(-5%) scale(1.12); }
+  to { transform: translateY(5%) scale(1.12); }
+}
+
+@keyframes flutuar {
+  from { transform: translateY(0); }
+  to { transform: translateY(32px); }
+}
+
+@keyframes abrir-mapa {
+  from { opacity: 0; clip-path: inset(16% 0 0 0 round 20px); }
+  to { opacity: 1; clip-path: inset(0 0 0 0 round 20px); }
 }
 
 @keyframes sombra-topo {
@@ -276,7 +308,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   /* Movimento ligado à rolagem e de entrada: tudo já aparece no estado final. */
-  .entra, .revela, .revela-lado, .ponto, .assenta, .topo, .topo-fio, .linha-trajetoria,
+  .entra, .revela, .revela-lado, .revela-mapa, .deriva, .flutua, section h2, .ponto, .topo, .topo-fio, .linha-trajetoria,
   #agendar:target .cartao-agendar {
     animation: none !important;
   }

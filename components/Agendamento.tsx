@@ -15,29 +15,29 @@ const temImagemCelular = existsSync(join(process.cwd(), "public", agendamento.ba
 
 export default function Agendamento() {
   return (
-    <section id="agendar" className="relative overflow-hidden bg-paper md:bg-brand-dark">
+    <section id="agendar" className="relative overflow-clip bg-paper md:bg-brand-dark">
       {/* No celular, foto vertical própria (se existir), inteira, com o cartão
           sobreposto à parte de baixo (o piso), sem cobrir as poltronas. */}
       {temImagemCelular && (
-        <div className="assenta relative aspect-[18/25] md:hidden">
+        <div className="relative aspect-[18/25] overflow-clip md:hidden">
           <Image
             src={agendamento.bannerCelular}
             alt={agendamento.bannerAlt}
             fill
             sizes="100vw"
-            className="object-cover"
+            className="deriva object-cover"
           />
         </div>
       )}
 
       {temImagem && (
-        <div className={`assenta relative h-64 sm:h-80 md:absolute md:inset-0 md:block md:h-auto ${temImagemCelular ? "hidden" : ""}`}>
+        <div className={`relative h-64 sm:h-80 md:absolute md:inset-0 md:block md:h-auto ${temImagemCelular ? "hidden" : ""}`}>
           <Image
             src={agendamento.banner}
             alt={agendamento.bannerAlt}
             fill
             sizes="100vw"
-            className="object-cover object-[60%_70%] lg:object-[50%_60%] 2xl:object-[50%_70%]"
+            className="deriva object-cover object-[60%_70%] lg:object-[50%_60%] 2xl:object-[50%_70%]"
           />
         </div>
       )}

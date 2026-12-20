@@ -9,7 +9,7 @@ export default function Duvidas() {
 
         <div className="divide-y divide-ink/10 border-y border-ink/10">
           {duvidas.perguntas.map((d) => (
-            <details key={d.pergunta} className="duvida group">
+            <details key={d.pergunta} className="duvida revela group">
               <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-6 py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
                 {d.pergunta}
                 <span

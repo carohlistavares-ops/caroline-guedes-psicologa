@@ -9,7 +9,7 @@ export default function Sobre() {
 
           <dl className="space-y-5">
             {sobreMim.destaques.map((d) => (
-              <div key={d.rotulo} className="border-l-2 border-brand/40 pl-4">
+              <div key={d.rotulo} className="revela border-l-2 border-brand/40 pl-4">
                 <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/70">
                   {d.rotulo}
                 </dt>
@@ -21,7 +21,7 @@ export default function Sobre() {
 
         <div className="space-y-5 text-ink/80 leading-relaxed">
           {sobreMim.paragrafos.map((p, i) => (
-            <p key={i}>{p}</p>
+            <p key={i} className="revela">{p}</p>
           ))}
         </div>
       </div>

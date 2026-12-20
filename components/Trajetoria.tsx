@@ -6,7 +6,7 @@ export default function Trajetoria() {
     <section id="trajetoria" className="bg-brand-dark text-paper py-20">
       <div className="container-content">
         <h2 className="text-4xl md:text-5xl mb-4 text-paper">{trajetoria.titulo}</h2>
-        <p className="text-paper/80 max-w-2xl mb-14">{trajetoria.intro}</p>
+        <p className="revela text-paper/80 max-w-2xl mb-14">{trajetoria.intro}</p>
 
         <div className="relative max-w-2xl pl-12">
           <ThreadLine />

@@ -11,7 +11,7 @@ export default function Footer() {
           alt={site.marca.alt}
           width={676}
           height={771}
-          className="mx-auto mb-4 h-auto w-28"
+          className="revela mx-auto mb-4 h-auto w-28"
         />
         <div className="flex flex-col sm:flex-row justify-between gap-2">
           <p>
