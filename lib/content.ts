@@ -278,6 +278,9 @@ export const agendamento = {
   // Vídeo vertical (sem som) que avança conforme a rolagem; se existir, substitui a foto.
   video: "/midias/agendamento/agendamento-rolagem.mp4",
   videoCapa: "/midias/agendamento/agendamento-rolagem-capa.jpg",
+  // Versão maior, para o desktop (a seção fica fixa na tela enquanto o vídeo anda).
+  videoDesktop: "/midias/agendamento/agendamento-rolagem-desktop.mp4",
+  videoDesktopCapa: "/midias/agendamento/agendamento-rolagem-desktop-capa.jpg",
   bannerAlt: "Consultório de Caroline Guedes no Mundo Plaza, em Campina Grande, com duas poltronas e um quadro em tons de rosa"
 };
 

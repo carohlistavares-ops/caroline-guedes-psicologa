@@ -16,70 +16,82 @@ const temImagemCelular = existsSync(join(process.cwd(), "public", agendamento.ba
 
 const temVideo =
   existsSync(join(process.cwd(), "public", agendamento.video)) &&
-  existsSync(join(process.cwd(), "public", agendamento.videoCapa));
+  existsSync(join(process.cwd(), "public", agendamento.videoCapa)) &&
+  existsSync(join(process.cwd(), "public", agendamento.videoDesktop)) &&
+  existsSync(join(process.cwd(), "public", agendamento.videoDesktopCapa));
 
 export default function Agendamento() {
   return (
-    <section id="agendar" className="relative overflow-clip bg-paper md:bg-brand-dark">
-      {/* No celular, foto vertical própria (se existir), inteira, com o cartão
-          sobreposto à parte de baixo (o piso), sem cobrir as poltronas. */}
-      {temVideo && (
-        <div className="relative aspect-[18/25] overflow-clip md:hidden">
-          <VideoRolagem src={agendamento.video} capa={agendamento.videoCapa} alt={agendamento.bannerAlt} sizes="100vw" />
-        </div>
-      )}
-
-      {!temVideo && temImagemCelular && (
-        <div className="relative aspect-[18/25] overflow-clip md:hidden">
-          <Image
-            src={agendamento.bannerCelular}
-            alt={agendamento.bannerAlt}
-            fill
-            sizes="100vw"
-            className="deriva object-cover"
-          />
-        </div>
-      )}
-
-      {!temVideo && temImagem && (
-        <div className={`relative h-64 sm:h-80 md:absolute md:inset-0 md:block md:h-auto ${temImagemCelular ? "hidden" : ""}`}>
-          <Image
-            src={agendamento.banner}
-            alt={agendamento.bannerAlt}
-            fill
-            sizes="100vw"
-            className="deriva object-cover object-[60%_70%] lg:object-[50%_60%] 2xl:object-[50%_70%]"
-          />
-        </div>
-      )}
-
-      <div className={`relative flex items-center px-5 pb-12 md:min-h-[560px] md:px-12 md:py-12 xl:px-16 2xl:min-h-[800px] ${temImagemCelular || temVideo ? "-mt-20 md:mt-0" : "pt-10"}`}>
-        <div className={`w-full ${temVideo ? "mx-auto md:grid md:max-w-6xl md:grid-cols-[minmax(0,26rem)_1fr] md:items-center md:gap-16" : ""}`}>
-        <div className={`cartao-agendar w-full max-w-md lg:max-w-sm 2xl:max-w-md md:rounded-lg md:bg-paper/95 md:p-10 md:shadow-sm md:backdrop-blur-sm ${temImagemCelular || temVideo ? "rounded-lg bg-paper/95 p-6 shadow-md backdrop-blur-sm" : ""}`}>
-          <h2 className="text-4xl md:text-5xl mb-4">{agendamento.titulo}</h2>
-          <p className="text-ink/75 mb-8">{agendamento.subtitulo}</p>
-
-          <div className="flex flex-col items-stretch gap-3 sm:items-start">
-            <BotaoWhatsapp
-              href={linkWhatsapp(agendamento.whatsapp.presencial.mensagem)}
-              rotulo={agendamento.whatsapp.presencial.label}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-brand bg-brand text-card px-5 py-3 text-sm font-medium hover:bg-brand-dark hover:border-brand-dark"
-            />
-            <BotaoWhatsapp
-              href={linkWhatsapp(agendamento.whatsapp.online.mensagem)}
-              rotulo={agendamento.whatsapp.online.label}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-brand text-brand px-5 py-3 text-sm font-medium hover:bg-brand hover:text-card"
-            />
-          </div>
-
-          <p className="mt-6 border-t border-ink/10 pt-5 text-sm text-ink/70">{agendamento.reforco}</p>
-        </div>
-
+    <section
+      id="agendar"
+      className={`relative bg-paper md:bg-brand-dark ${temVideo ? "md:h-[260vh]" : "overflow-clip"}`}
+    >
+      {/* Desktop com vídeo: a seção fica fixa na tela (sticky) e o vídeo, que
+          preenche o fundo todo, só anda quando ela está centralizada. */}
+      <div className={temVideo ? "md:sticky md:top-[72px] md:h-[calc(100vh-72px)] md:overflow-clip" : ""}>
         {temVideo && (
-          <div className="relative mx-auto hidden aspect-[9/16] max-h-[640px] w-full max-w-[360px] overflow-clip rounded-lg border border-ouro/30 md:block">
-            <VideoRolagem src={agendamento.video} capa={agendamento.videoCapa} alt={agendamento.bannerAlt} sizes="360px" />
+          <div className="relative aspect-[18/25] overflow-clip md:hidden">
+            <VideoRolagem src={agendamento.video} capa={agendamento.videoCapa} alt={agendamento.bannerAlt} sizes="100vw" />
           </div>
         )}
+        {temVideo && (
+          <div className="absolute inset-0 hidden md:block">
+            <VideoRolagem
+              fixo
+              pan={[22, 72]}
+              src={agendamento.videoDesktop}
+              capa={agendamento.videoDesktopCapa}
+              alt={agendamento.bannerAlt}
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-brand-dark/25" aria-hidden="true" />
+          </div>
+        )}
+
+        {!temVideo && temImagemCelular && (
+          <div className="relative aspect-[18/25] overflow-clip md:hidden">
+            <Image
+              src={agendamento.bannerCelular}
+              alt={agendamento.bannerAlt}
+              fill
+              sizes="100vw"
+              className="deriva object-cover"
+            />
+          </div>
+        )}
+
+        {!temVideo && temImagem && (
+          <div className={`relative h-64 sm:h-80 md:absolute md:inset-0 md:block md:h-auto ${temImagemCelular ? "hidden" : ""}`}>
+            <Image
+              src={agendamento.banner}
+              alt={agendamento.bannerAlt}
+              fill
+              sizes="100vw"
+              className="deriva object-cover object-[60%_70%] lg:object-[50%_60%] 2xl:object-[50%_70%]"
+            />
+          </div>
+        )}
+
+        <div className={`relative flex items-center px-5 pb-12 md:px-12 md:py-12 xl:px-16 ${temVideo ? "-mt-20 md:mt-0 md:h-full" : `md:min-h-[560px] 2xl:min-h-[800px] ${temImagemCelular ? "-mt-20 md:mt-0" : "pt-10"}`}`}>
+          <div className={`cartao-agendar w-full max-w-md lg:max-w-sm 2xl:max-w-md md:rounded-lg md:bg-paper/95 md:p-10 md:shadow-sm md:backdrop-blur-sm ${temImagemCelular || temVideo ? "rounded-lg bg-paper/95 p-6 shadow-md backdrop-blur-sm" : ""}`}>
+            <h2 className="text-4xl md:text-5xl mb-4">{agendamento.titulo}</h2>
+            <p className="text-ink/75 mb-8">{agendamento.subtitulo}</p>
+
+            <div className="flex flex-col items-stretch gap-3 sm:items-start">
+              <BotaoWhatsapp
+                href={linkWhatsapp(agendamento.whatsapp.presencial.mensagem)}
+                rotulo={agendamento.whatsapp.presencial.label}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-brand bg-brand text-card px-5 py-3 text-sm font-medium hover:bg-brand-dark hover:border-brand-dark"
+              />
+              <BotaoWhatsapp
+                href={linkWhatsapp(agendamento.whatsapp.online.mensagem)}
+                rotulo={agendamento.whatsapp.online.label}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-brand text-brand px-5 py-3 text-sm font-medium hover:bg-brand hover:text-card"
+              />
+            </div>
+
+            <p className="mt-6 border-t border-ink/10 pt-5 text-sm text-ink/70">{agendamento.reforco}</p>
+          </div>
         </div>
       </div>
     </section>
