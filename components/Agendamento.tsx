@@ -24,7 +24,7 @@ export default function Agendamento() {
   return (
     <section
       id="agendar"
-      className={`relative bg-paper md:bg-brand-dark ${temVideo ? "md:h-[260vh]" : "overflow-clip"}`}
+      className={`relative bg-paper md:bg-brand-dark ${temVideo ? "md:h-[240vh]" : "overflow-clip"}`}
     >
       {/* Desktop com vídeo: a seção fica fixa na tela (sticky) e o vídeo, que
           preenche o fundo todo, só anda quando ela está centralizada. */}
@@ -38,7 +38,6 @@ export default function Agendamento() {
           <div className="absolute inset-0 hidden md:block">
             <VideoRolagem
               fixo
-              pan={[22, 72]}
               src={agendamento.videoDesktop}
               capa={agendamento.videoDesktopCapa}
               alt={agendamento.bannerAlt}

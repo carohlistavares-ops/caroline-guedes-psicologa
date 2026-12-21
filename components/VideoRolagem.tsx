@@ -19,19 +19,14 @@ type Props = {
   sizes: string;
   /** Seção "fixa" (sticky): o vídeo anda enquanto ela fica parada na tela. */
   fixo?: boolean;
-  /** Faixa vertical (%) do quadro mostrada ao longo do vídeo, quando ele é cortado (cover). */
-  pan?: [number, number];
 };
 
-export default function VideoRolagem({ src, capa, alt, sizes, fixo = false, pan }: Props) {
-  const panDe = pan?.[0];
-  const panAte = pan?.[1];
+export default function VideoRolagem({ src, capa, alt, sizes, fixo = false }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    if (panDe !== undefined) video.parentElement?.style.setProperty("--py", `${panDe}%`);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let alvo = 0; // posição desejada (0 a 1), pela rolagem
@@ -64,9 +59,6 @@ export default function VideoRolagem({ src, capa, alt, sizes, fixo = false, pan 
       // Evita voltar ao quadro 0 exato: mantém a capa idêntica ao 1º quadro.
       video.currentTime = atual * (video.duration - 0.05);
       video.style.opacity = "1";
-      if (panDe !== undefined && panAte !== undefined && video.parentElement) {
-        video.parentElement.style.setProperty("--py", `${panDe + (panAte - panDe) * atual}%`);
-      }
       if (atual !== alvo && visivel) quadro = requestAnimationFrame(desenhar);
     };
 
@@ -100,7 +92,7 @@ export default function VideoRolagem({ src, capa, alt, sizes, fixo = false, pan 
       window.removeEventListener("resize", aoRolar);
       if (quadro) cancelAnimationFrame(quadro);
     };
-  }, [fixo, panDe, panAte]);
+  }, [fixo]);
 
   return (
     <>
@@ -110,7 +102,6 @@ export default function VideoRolagem({ src, capa, alt, sizes, fixo = false, pan 
         fill
         sizes={sizes}
         className="object-cover"
-        style={{ objectPosition: "50% var(--py, 50%)" }}
       />
       <video
         ref={ref}
@@ -120,7 +111,7 @@ export default function VideoRolagem({ src, capa, alt, sizes, fixo = false, pan 
         preload="none"
         aria-hidden="true"
         tabIndex={-1}
-        style={{ opacity: 0, objectPosition: "50% var(--py, 50%)" }}
+        style={{ opacity: 0 }}
         className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
       />
     </>
