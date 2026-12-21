@@ -240,6 +240,18 @@
     animation-direction: reverse;
   }
 
+  /* Celular: os temas surgem um de cada vez, conforme a pessoa desce. */
+  @media (max-width: 639px) {
+    .tema.revela:nth-child(n) {
+      animation: surgir-tema ease-out both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 80%;
+    }
+    .tema-flutua {
+      animation: none;
+    }
+  }
+
   /* Questões: sobem de leve ao entrar; a coluna da direita chega um instante depois. */
   .revela {
     animation: revelar ease-out both;
@@ -306,6 +318,11 @@
 @keyframes flutuar-tema {
   from { transform: translateY(18px); }
   to { transform: translateY(-18px); }
+}
+
+@keyframes surgir-tema {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes revelar {

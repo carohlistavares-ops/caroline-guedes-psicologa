@@ -19,9 +19,11 @@ type Props = {
   sizes: string;
   /** Seção "fixa" (sticky): o vídeo anda enquanto ela fica parada na tela. */
   fixo?: boolean;
+  /** "centro": o vídeo só começa a andar quando está centralizado na tela. */
+  inicio?: "centro";
 };
 
-export default function VideoRolagem({ src, capa, alt, sizes, fixo = false }: Props) {
+export default function VideoRolagem({ src, capa, alt, sizes, fixo = false, inicio }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -46,6 +48,11 @@ export default function VideoRolagem({ src, capa, alt, sizes, fixo = false }: Pr
       }
       const caixa = video.getBoundingClientRect();
       const altura = window.innerHeight;
+      if (inicio === "centro") {
+        // 0 quando o centro do vídeo chega ao centro da tela; 1 após rolar 40% da altura dele.
+        const p = (altura / 2 - (caixa.top + caixa.height / 2)) / (caixa.height * 0.4);
+        return Math.min(1, Math.max(0, p));
+      }
       // 0 quando o topo do vídeo entra pela base da tela, 1 quando o fundo sai pelo topo.
       const p = (altura - caixa.top) / (altura + caixa.height);
       return Math.min(1, Math.max(0, p));
@@ -92,7 +99,7 @@ export default function VideoRolagem({ src, capa, alt, sizes, fixo = false }: Pr
       window.removeEventListener("resize", aoRolar);
       if (quadro) cancelAnimationFrame(quadro);
     };
-  }, [fixo]);
+  }, [fixo, inicio]);
 
   return (
     <>

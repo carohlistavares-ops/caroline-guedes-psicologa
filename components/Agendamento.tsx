@@ -34,7 +34,7 @@ export default function Agendamento() {
         )}
         {temVideo && (
           <div className="relative aspect-[18/25] overflow-clip md:hidden">
-            <VideoRolagem src={agendamento.video} capa={agendamento.videoCapa} alt={agendamento.bannerAlt} sizes="100vw" />
+            <VideoRolagem inicio="centro" src={agendamento.video} capa={agendamento.videoCapa} alt={agendamento.bannerAlt} sizes="100vw" />
           </div>
         )}
         {temVideo && (
