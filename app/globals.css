@@ -257,16 +257,17 @@
     animation-direction: reverse;
   }
 
-  /* Temas: entram pelos lados (ímpares pela esquerda, pares pela direita) e param no lugar. */
+  /* Temas: entram pelos lados (ímpares pela esquerda, pares pela direita) e param no lugar.
+     Só começam quando já estão mais acima na tela e levam cerca de 290px de rolagem. */
   .tema.revela:nth-child(odd) {
     animation: surgir-esq ease-out both;
     animation-timeline: view();
-    animation-range: entry 0% entry 85%;
+    animation-range: cover 22% cover 52%;
   }
   .tema.revela:nth-child(even) {
     animation: surgir-dir ease-out both;
     animation-timeline: view();
-    animation-range: entry 0% entry 85%;
+    animation-range: cover 22% cover 52%;
   }
   @media (max-width: 639px) {
     .tema-flutua {
