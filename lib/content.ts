@@ -292,7 +292,7 @@ export const barraFixa = {
 
 // Fecho da página, depois das Dúvidas: retoma a imagem final do vídeo do Agendamento.
 export const fecho = {
-  titulo: "Quando você quiser, a porta está aberta.",
+  titulo: "O primeiro passo pode ser uma mensagem.",
   texto: "Envie uma mensagem e combinamos o melhor horário e a modalidade.",
   imagem: "/midias/agendamento/fecho.jpg",
   alt: "Duas poltronas e um abajur no consultório de Caroline Guedes",
