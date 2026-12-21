@@ -12,7 +12,8 @@ export default function ThreadLine() {
       className="absolute left-[18px] top-0 bottom-0 w-0.5 overflow-clip"
       aria-hidden="true"
     >
-      <div className="linha-trajetoria h-full w-full bg-ouro/60" />
+      <div className="absolute inset-0 bg-ouro/20" />
+      <div className="linha-trajetoria relative h-full w-full bg-ouro" />
     </div>
   );
 }

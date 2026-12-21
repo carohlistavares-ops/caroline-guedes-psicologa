@@ -16,10 +16,13 @@ export default function ComoAjudar() {
           </a>
         </div>
 
-        <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+        <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
           {comoAjudar.temas.map((t) => (
             <li key={t.titulo} className="tema revela">
-              <h3 className="tema-flutua text-2xl md:text-3xl">{t.titulo}</h3>
+              <div className="tema-flutua">
+                <h3 className="text-2xl mb-1.5">{t.titulo}</h3>
+                <p className="text-ink/75 leading-relaxed">{t.texto}</p>
+              </div>
             </li>
           ))}
         </ul>

@@ -162,22 +162,28 @@ export const comoAjudar = {
   titulo: "Como posso te ajudar",
   temas: [
     {
-      titulo: "Adolescência"
+      titulo: "Adolescência",
+      texto: "Mudanças da fase, pressão da escola e dos amigos, dúvidas sobre quem se é e a relação com a família."
     },
     {
-      titulo: "Vida adulta"
+      titulo: "Vida adulta",
+      texto: "Cobrança no trabalho, cansaço, decisões difíceis e a sensação de viver no automático."
     },
     {
-      titulo: "Terceira idade"
+      titulo: "Terceira idade",
+      texto: "Aposentadoria, perdas, solidão e a busca de sentido em uma nova etapa da vida."
     },
     {
-      titulo: "Relacionamentos e dependência emocional"
+      titulo: "Relacionamentos e dependência emocional",
+      texto: "Quando você se anula, tem medo de ficar só ou volta sempre ao mesmo padrão."
     },
     {
-      titulo: "Autoestima e limites"
+      titulo: "Autoestima e limites",
+      texto: "Dificuldade de se valorizar, de dizer não e de colocar as próprias necessidades em pauta."
     },
     {
-      titulo: "Saúde emocional da mulher"
+      titulo: "Saúde emocional da mulher",
+      texto: "Sobrecarga, relações que machucam e questões ligadas à própria identidade."
     }
   ],
   cta: "Conversar sobre o meu caso"
