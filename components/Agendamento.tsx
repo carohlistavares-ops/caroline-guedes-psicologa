@@ -24,11 +24,14 @@ export default function Agendamento() {
   return (
     <section
       id="agendar"
-      className={`relative bg-paper md:bg-brand-dark ${temVideo ? "md:h-[240vh]" : "overflow-clip"}`}
+      className={`relative bg-paper md:bg-brand-dark ${temVideo ? "md:h-[170vh]" : "overflow-clip"}`}
     >
       {/* Desktop com vídeo: a seção fica fixa na tela (sticky) e o vídeo, que
           preenche o fundo todo, só anda quando ela está centralizada. */}
-      <div className={temVideo ? "md:sticky md:top-[72px] md:h-[calc(100vh-72px)] md:overflow-clip" : ""}>
+      <div className={temVideo ? "relative md:sticky md:top-[72px] md:h-[calc(100vh-72px)] md:overflow-clip" : ""}>
+        {temVideo && (
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-28 bg-gradient-to-b from-paper to-transparent md:block" aria-hidden="true" />
+        )}
         {temVideo && (
           <div className="relative aspect-[18/25] overflow-clip md:hidden">
             <VideoRolagem src={agendamento.video} capa={agendamento.videoCapa} alt={agendamento.bannerAlt} sizes="100vw" />
@@ -72,8 +75,8 @@ export default function Agendamento() {
         )}
 
         <div className={`relative flex items-center px-5 pb-12 md:px-12 md:py-12 xl:px-16 ${temVideo ? "-mt-20 md:mt-0 md:h-full" : `md:min-h-[560px] 2xl:min-h-[800px] ${temImagemCelular ? "-mt-20 md:mt-0" : "pt-10"}`}`}>
-          <div className={`cartao-agendar w-full max-w-md lg:max-w-sm 2xl:max-w-md md:rounded-lg md:bg-paper/95 md:p-10 md:shadow-sm md:backdrop-blur-sm ${temImagemCelular || temVideo ? "rounded-lg bg-paper/95 p-6 shadow-md backdrop-blur-sm" : ""}`}>
-            <h2 className="text-4xl md:text-5xl mb-4">{agendamento.titulo}</h2>
+          <div className={`cartao-agendar w-full max-w-md lg:max-w-md md:rounded-lg md:bg-paper/95 md:p-10 md:shadow-sm md:backdrop-blur-sm ${temImagemCelular || temVideo ? "rounded-lg bg-paper/95 p-6 shadow-md backdrop-blur-sm" : ""}`}>
+            <h2 className={`text-4xl mb-4 ${temVideo ? "md:text-[2.6rem]" : "md:text-5xl"}`}>{agendamento.titulo}</h2>
             <p className="text-ink/75 mb-8">{agendamento.subtitulo}</p>
 
             <div className="flex flex-col items-stretch gap-3 sm:items-start">

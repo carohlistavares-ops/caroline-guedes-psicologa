@@ -284,6 +284,28 @@ export const agendamento = {
   bannerAlt: "Consultório de Caroline Guedes no Mundo Plaza, em Campina Grande, com duas poltronas e um quadro em tons de rosa"
 };
 
+// Barra fixa de WhatsApp no celular (mensagem genérica, sem escolher modalidade).
+export const barraFixa = {
+  label: "Falar no WhatsApp",
+  mensagem: "Olá, Caroline! Vim pelo site e gostaria de conversar sobre um atendimento."
+};
+
+// Fecho da página, depois das Dúvidas: retoma a imagem final do vídeo do Agendamento.
+export const fecho = {
+  titulo: "Quando você quiser, a porta está aberta.",
+  texto: "Envie uma mensagem e combinamos o melhor horário e a modalidade.",
+  imagem: "/midias/agendamento/fecho.jpg",
+  alt: "Duas poltronas e um abajur no consultório de Caroline Guedes",
+  presencial: {
+    label: "Agendar atendimento presencial",
+    mensagem: "Olá, Caroline! Vim pelo site e gostaria de agendar um atendimento presencial no consultório do Mundo Plaza."
+  },
+  online: {
+    label: "Agendar atendimento on-line",
+    mensagem: "Olá, Caroline! Vim pelo site e gostaria de agendar um atendimento on-line."
+  }
+};
+
 // Dúvidas de quem nunca fez terapia. Texto informativo, sem promessa de
 // resultado e sem preço. TODO: a Caroline confirmar duração e plataforma
 // antes de acrescentar esses detalhes.

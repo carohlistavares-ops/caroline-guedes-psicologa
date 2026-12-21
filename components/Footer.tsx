@@ -4,7 +4,7 @@ import { enderecoLinha } from "@/lib/mapa";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-ink/10 py-10">
+    <footer className="border-t border-ink/10 pt-10 pb-24 md:pb-10">
       <div className="container-content flex flex-col gap-4 text-sm text-ink/70">
         <Image
           src={site.marca.logo}
