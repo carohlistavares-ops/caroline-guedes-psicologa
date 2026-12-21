@@ -123,7 +123,7 @@ export const redesSociais = {
 };
 
 export const hero = {
-  titulo: "Um espaço ético e acolhedor para reconstruir a sua história",
+  titulo: "Um espaço humano e acolhedor para reconstruir a sua história",
   subtitulo:
     "Psicoterapia com abordagem humanista para adolescentes, adultos e idosos, com atendimento presencial em Campina Grande e on-line para todo o Brasil.",
   cta: "Agendar consulta",
@@ -160,32 +160,24 @@ export const sobreMim = {
 // TODO: confirmar a lista com a Caroline antes de ampliar.
 export const comoAjudar = {
   titulo: "Como posso te ajudar",
-  intro:
-    "Cada pessoa chega com a sua história e no seu tempo. Algumas das questões que acompanho no consultório e on-line:",
   temas: [
     {
-      titulo: "Adolescência",
-      texto: "Mudanças da fase, pressão da escola e dos amigos, dúvidas sobre quem se é e a relação com a família."
+      titulo: "Adolescência"
     },
     {
-      titulo: "Vida adulta",
-      texto: "Cobrança no trabalho, cansaço, decisões difíceis e a sensação de viver no automático."
+      titulo: "Vida adulta"
     },
     {
-      titulo: "Terceira idade",
-      texto: "Aposentadoria, perdas, solidão e a busca de sentido em uma nova etapa da vida."
+      titulo: "Terceira idade"
     },
     {
-      titulo: "Relacionamentos e dependência emocional",
-      texto: "Quando você se anula, tem medo de ficar só ou volta sempre ao mesmo padrão."
+      titulo: "Relacionamentos e dependência emocional"
     },
     {
-      titulo: "Autoestima e limites",
-      texto: "Dificuldade de se valorizar, de dizer não e de colocar as próprias necessidades em pauta."
+      titulo: "Autoestima e limites"
     },
     {
-      titulo: "Saúde emocional da mulher",
-      texto: "Sobrecarga, relações que machucam e questões ligadas à própria identidade."
+      titulo: "Saúde emocional da mulher"
     }
   ],
   cta: "Conversar sobre o meu caso"
@@ -253,7 +245,7 @@ export const agendamento = {
   abrindo: "Abrindo o WhatsApp…",
   titulo: "Agende sua consulta",
   subtitulo:
-    "Fale diretamente comigo pelo WhatsApp e escolha a modalidade. O presencial é somente com agendamento. Retorno em até 1 dia útil.",
+    "Fale diretamente comigo pelo WhatsApp e escolha a modalidade. O presencial é somente com agendamento.",
   // Botões de WhatsApp com mensagem pronta, para a Caroline saber de cara
   // qual é o interesse. Sem valores em reais (Código de Ética, art. 20).
   whatsapp: {

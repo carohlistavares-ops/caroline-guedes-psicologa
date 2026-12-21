@@ -9,7 +9,7 @@
 export default function ThreadLine() {
   return (
     <div
-      className="absolute left-[18px] top-0 bottom-0 w-0.5 overflow-hidden"
+      className="absolute left-[18px] top-0 bottom-0 w-0.5 overflow-clip"
       aria-hidden="true"
     >
       <div className="linha-trajetoria h-full w-full bg-ouro/60" />

@@ -18,9 +18,9 @@ export default function Home() {
         <ComoAjudar />
         <Sobre />
         <Trajetoria />
+        <Consultorio />
         <Agendamento />
         <Duvidas />
-        <Consultorio />
         <RedesSociais />
       </main>
       <Footer />

@@ -7,21 +7,19 @@ export default function ComoAjudar() {
     <section id="como-ajudar" className="container-content py-20 border-t border-ink/10">
       <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-12">
         <div>
-          <h2 className="text-4xl md:text-5xl mb-4">{comoAjudar.titulo}</h2>
-          <p className="text-ink/75 leading-relaxed max-w-sm">{comoAjudar.intro}</p>
+          <h2 className="text-4xl md:text-5xl">{comoAjudar.titulo}</h2>
           <a
             href="#agendar"
-            className="mt-6 inline-flex font-semibold text-brand underline underline-offset-4 decoration-brand/40 hover:decoration-brand transition-colors"
+            className="mt-8 inline-flex font-semibold text-brand underline underline-offset-4 decoration-brand/40 hover:decoration-brand transition-colors"
           >
             {comoAjudar.cta}
           </a>
         </div>
 
-        <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+        <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
           {comoAjudar.temas.map((t) => (
             <li key={t.titulo} className="tema revela">
-              <h3 className="text-2xl mb-1.5">{t.titulo}</h3>
-              <p className="text-ink/75 leading-relaxed">{t.texto}</p>
+              <h3 className="tema-flutua text-2xl md:text-3xl">{t.titulo}</h3>
             </li>
           ))}
         </ul>
