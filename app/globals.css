@@ -138,6 +138,23 @@
     margin-inline: -1rem;
     transition: background-color 0.4s;
   }
+  /* Celular (sem mouse): o mesmo fundo dourado já vem aceso, como um cartão. */
+  @media (max-width: 639px) {
+    .holofote {
+      margin-inline: 0;
+      padding: 1.25rem;
+      border: 1px solid color-mix(in srgb, theme("colors.ouro") 30%, transparent);
+      background-image: linear-gradient(
+        135deg,
+        color-mix(in srgb, theme("colors.ouro") 22%, transparent),
+        color-mix(in srgb, theme("colors.ouro") 6%, transparent)
+      );
+    }
+    .holofote.tema::before,
+    .holofote.tema::after {
+      display: none;
+    }
+  }
   @media (hover: hover) {
     .holofote:hover {
       background-image: radial-gradient(
@@ -240,13 +257,18 @@
     animation-direction: reverse;
   }
 
-  /* Celular: os temas surgem um de cada vez, conforme a pessoa desce. */
+  /* Temas: entram pelos lados (ímpares pela esquerda, pares pela direita) e param no lugar. */
+  .tema.revela:nth-child(odd) {
+    animation: surgir-esq ease-out both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 85%;
+  }
+  .tema.revela:nth-child(even) {
+    animation: surgir-dir ease-out both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 85%;
+  }
   @media (max-width: 639px) {
-    .tema.revela:nth-child(n) {
-      animation: surgir-tema ease-out both;
-      animation-timeline: view();
-      animation-range: entry 10% entry 80%;
-    }
     .tema-flutua {
       animation: none;
     }
@@ -320,8 +342,13 @@
   to { transform: translateY(-18px); }
 }
 
-@keyframes surgir-tema {
-  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+@keyframes surgir-esq {
+  from { opacity: 0; transform: translateX(-72px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes surgir-dir {
+  from { opacity: 0; transform: translateX(72px); }
   to { opacity: 1; transform: none; }
 }
 
