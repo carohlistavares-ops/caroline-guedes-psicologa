@@ -7,7 +7,7 @@ import BotaoWhatsapp from "./BotaoWhatsapp";
 // e dá um próximo passo a quem leu até aqui.
 export default function Fecho() {
   return (
-    <section id="fecho" className="relative overflow-clip bg-brand-dark text-paper">
+    <section id="fecho" className="grao relative overflow-clip bg-brand-dark text-paper">
       <Image src={fecho.imagem} alt={fecho.alt} fill sizes="100vw" className="object-cover object-[60%_50%]" />
       <div className="absolute inset-0 bg-brand-dark/55" aria-hidden="true" />
       <div className="container-content relative py-20 text-center md:py-28">
