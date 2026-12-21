@@ -4,6 +4,7 @@ import Image from "next/image";
 import { agendamento } from "@/lib/content";
 import { linkWhatsapp } from "@/lib/whatsapp";
 import BotaoWhatsapp from "./BotaoWhatsapp";
+import VideoRolagem from "./VideoRolagem";
 
 // Foto real do consultório. No desktop é um banner de ponta a ponta com o
 // cartão encostado à esquerda, sobre a parede livre (a foto foi cortada sem a
@@ -13,12 +14,22 @@ import BotaoWhatsapp from "./BotaoWhatsapp";
 const temImagem = existsSync(join(process.cwd(), "public", agendamento.banner));
 const temImagemCelular = existsSync(join(process.cwd(), "public", agendamento.bannerCelular));
 
+const temVideo =
+  existsSync(join(process.cwd(), "public", agendamento.video)) &&
+  existsSync(join(process.cwd(), "public", agendamento.videoCapa));
+
 export default function Agendamento() {
   return (
     <section id="agendar" className="relative overflow-clip bg-paper md:bg-brand-dark">
       {/* No celular, foto vertical própria (se existir), inteira, com o cartão
           sobreposto à parte de baixo (o piso), sem cobrir as poltronas. */}
-      {temImagemCelular && (
+      {temVideo && (
+        <div className="relative aspect-[18/25] overflow-clip md:hidden">
+          <VideoRolagem src={agendamento.video} capa={agendamento.videoCapa} alt={agendamento.bannerAlt} sizes="100vw" />
+        </div>
+      )}
+
+      {!temVideo && temImagemCelular && (
         <div className="relative aspect-[18/25] overflow-clip md:hidden">
           <Image
             src={agendamento.bannerCelular}
@@ -30,7 +41,7 @@ export default function Agendamento() {
         </div>
       )}
 
-      {temImagem && (
+      {!temVideo && temImagem && (
         <div className={`relative h-64 sm:h-80 md:absolute md:inset-0 md:block md:h-auto ${temImagemCelular ? "hidden" : ""}`}>
           <Image
             src={agendamento.banner}
@@ -42,8 +53,9 @@ export default function Agendamento() {
         </div>
       )}
 
-      <div className={`relative flex items-center px-5 pb-12 md:min-h-[560px] md:px-12 md:py-12 xl:px-16 2xl:min-h-[800px] ${temImagemCelular ? "-mt-20 md:mt-0" : "pt-10"}`}>
-        <div className={`cartao-agendar w-full max-w-md lg:max-w-sm 2xl:max-w-md md:rounded-lg md:bg-paper/95 md:p-10 md:shadow-sm md:backdrop-blur-sm ${temImagemCelular ? "rounded-lg bg-paper/95 p-6 shadow-md backdrop-blur-sm" : ""}`}>
+      <div className={`relative flex items-center px-5 pb-12 md:min-h-[560px] md:px-12 md:py-12 xl:px-16 2xl:min-h-[800px] ${temImagemCelular || temVideo ? "-mt-20 md:mt-0" : "pt-10"}`}>
+        <div className={`w-full ${temVideo ? "mx-auto md:grid md:max-w-6xl md:grid-cols-[minmax(0,26rem)_1fr] md:items-center md:gap-16" : ""}`}>
+        <div className={`cartao-agendar w-full max-w-md lg:max-w-sm 2xl:max-w-md md:rounded-lg md:bg-paper/95 md:p-10 md:shadow-sm md:backdrop-blur-sm ${temImagemCelular || temVideo ? "rounded-lg bg-paper/95 p-6 shadow-md backdrop-blur-sm" : ""}`}>
           <h2 className="text-4xl md:text-5xl mb-4">{agendamento.titulo}</h2>
           <p className="text-ink/75 mb-8">{agendamento.subtitulo}</p>
 
@@ -61,6 +73,13 @@ export default function Agendamento() {
           </div>
 
           <p className="mt-6 border-t border-ink/10 pt-5 text-sm text-ink/70">{agendamento.reforco}</p>
+        </div>
+
+        {temVideo && (
+          <div className="relative mx-auto hidden aspect-[9/16] max-h-[640px] w-full max-w-[360px] overflow-clip rounded-lg border border-ouro/30 md:block">
+            <VideoRolagem src={agendamento.video} capa={agendamento.videoCapa} alt={agendamento.bannerAlt} sizes="360px" />
+          </div>
+        )}
         </div>
       </div>
     </section>
