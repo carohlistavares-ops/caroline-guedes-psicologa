@@ -294,8 +294,8 @@ export const barraFixa = {
 export const fecho = {
   titulo: "O primeiro passo pode ser uma mensagem.",
   texto: "Envie uma mensagem e combinamos o melhor horário e a modalidade.",
-  imagem: "/midias/agendamento/fecho.jpg",
-  alt: "Duas poltronas e um abajur no consultório de Caroline Guedes",
+  imagem: "/midias/agendamento/fecho-acude.jpg",
+  alt: "Vista aérea do Açude Velho, em Campina Grande",
   presencial: {
     label: "Agendar atendimento presencial",
     mensagem: "Olá, Caroline! Vim pelo site e gostaria de agendar um atendimento presencial no consultório do Mundo Plaza."
